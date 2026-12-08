@@ -1,5 +1,5 @@
 :HL["/Delta-Chem-/_next/static/chunks/0z-6n__279ovo.css","style"]
-:HL["/Delta-Chem-/_next/static/chunks/1-nfhp9c8i5mb.css","style"]
+:HL["/Delta-Chem-/_next/static/chunks/2le21t48gvzi7.css","style"]
 :HL["/Delta-Chem-/_next/static/chunks/2519w8yg8_jfs.css","style"]
 :HL["/Delta-Chem-/_next/static/media/280fac012b00b901-s.p.3ihiqn4pviisd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/Delta-Chem-/_next/static/media/3347fc7792f0b5ea-s.p.0c7ha31nuacbu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -14,4 +14,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"croscarmellose-sodium","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":"products","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"(website)","h":96,"c":"$Q2"}]]
-0:{"b":"rWgpWBn0iiRhbSK_q5Uln","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"8cdvlFteC6mNITZlLcmxy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
