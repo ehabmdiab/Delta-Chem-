@@ -121,7 +121,7 @@ describe('Admin Operations & Store Management', () => {
       excerpt: 'Evaluating temperature excursions during summer transit.',
       body: '<p>Study on continuous temperature logging for parenteral storage...</p>',
       featured_image: null,
-      author: 'Dr. Abdelhamid Aboelaly',
+      author: 'Dr. Abdelhamid Aboelala',
       category: 'Supply Chain Intelligence',
       is_published: true,
       published_at: new Date().toISOString(),

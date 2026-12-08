@@ -88,7 +88,13 @@ export const QualityClient: React.FC = () => {
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label={t('Overview', 'نظرة عامة')} tone="forest" image="/images/deltachem-raw-drums.jpg">
+      <SectionShell
+        label={t('Overview', 'نظرة عامة')}
+        tone="forest"
+        image="/images/harvest-quarantine-zone.jpg"
+        video="/videos/harvest-safety-quality.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark
@@ -133,8 +139,8 @@ export const QualityClient: React.FC = () => {
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
                 {t(
-                  'Directed by Dr. Abdelhamid Aboelaly (PhD in Quality Management, MBA) with 20+ years in raw materials governance.',
-                  'تحت إشراف د. عبدالحميد أبو العلي (دكتوراه إدارة الجودة وماجستير MBA) لضمان أعلى معايير الاعتماد.'
+                  'Directed by Dr. Abdelhamid Aboelala (PhD in Quality Management, MBA) with 20+ years in raw materials governance.',
+                  'تحت إشراف د. عبدالحميد أبو العلا (دكتوراه إدارة الجودة وماجستير MBA) لضمان أعلى معايير الاعتماد.'
                 )}
               </p>
               <ul className="mt-5 space-y-2.5 border-t border-teal-200 pt-4 text-sm text-slate-700">

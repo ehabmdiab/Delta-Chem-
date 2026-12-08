@@ -92,6 +92,19 @@ describe('Navbar and Footer navigation links', () => {
 
     const rfqLink = screen.getByRole('link', { name: 'Request a Quote' });
     expect(rfqLink.getAttribute('href')).toBe('/request-a-quote');
+
+    expect(
+      screen.getByText(/64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt/i)
+    ).toBeTruthy();
+    expect(
+      screen.getByText(/Block 3L06, Al Tajamouat Industrial Park/i)
+    ).toBeTruthy();
+    expect(screen.getByRole('link', { name: '055 4334141' }).getAttribute('href')).toBe(
+      'tel:+20554334141'
+    );
+    expect(screen.getByRole('link', { name: '055 4334142' }).getAttribute('href')).toBe(
+      'tel:+20554334142'
+    );
   });
 });
 

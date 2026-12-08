@@ -4,7 +4,7 @@ import { AboutClient } from './AboutClient';
 export const metadata: Metadata = {
   title: 'About DELTACHEM | Pharmaceutical Ingredients Supplier & Distributor',
   description:
-    'Discover DELTACHEM: Egypt’s premier supplier of active pharmaceutical ingredients, excipients, and specialty chemicals. Founded by Dr. Abdelhamid Aboelaly.',
+    'Discover DELTACHEM: Egypt’s premier supplier of active pharmaceutical ingredients, excipients, and specialty chemicals. Founded by Dr. Abdelhamid Aboelala.',
 };
 
 export default function AboutPage() {

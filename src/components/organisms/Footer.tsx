@@ -14,6 +14,7 @@ import {
   Lock,
   MessageCircle,
   Smartphone,
+  Warehouse,
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -45,6 +46,32 @@ export const Footer: React.FC = () => {
               )}
             </p>
 
+            {/* DELTACHEM Social Media Icons */}
+            <div className="flex items-center gap-2.5">
+              <a
+                href={siteConfig.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('DELTACHEM on LinkedIn', 'دلتا كيم على لينكدإن')}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition hover:border-teal-500 hover:bg-teal-600 hover:text-white"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('DELTACHEM on Facebook', 'دلتا كيم على فيسبوك')}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 transition hover:border-teal-500 hover:bg-teal-600 hover:text-white"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                </svg>
+              </a>
+            </div>
+
             {/* Harvest Pharma Sister Company Callout with official logo */}
             <div className="max-w-sm space-y-3 rounded-xl border border-slate-800 bg-slate-900/90 p-4">
               <div className="flex items-center gap-3">
@@ -70,15 +97,41 @@ export const Footer: React.FC = () => {
                   'مخازن دوائية معتمدة ومجهزة بأنظمة مراقبة الحرارة والرطوبة والتوصيل السريع.'
                 )}
               </p>
-              <a
-                href={siteConfig.contact.warehouseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-teal-400 transition hover:text-teal-300"
-              >
-                <span>www.harvestpharma-eg.com</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <a
+                  href={siteConfig.contact.warehouseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-teal-400 transition hover:text-teal-300"
+                >
+                  <span>www.harvestpharma-eg.com</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <div className="flex items-center gap-1.5">
+                  <a
+                    href={siteConfig.socials.harvestLinkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('Harvest Pharma on LinkedIn', 'هارفست فارما على لينكدإن')}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-700 bg-slate-800/80 text-slate-300 transition hover:border-teal-400 hover:bg-teal-600 hover:text-white"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </a>
+                  <a
+                    href={siteConfig.socials.harvestFacebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('Harvest Pharma on Facebook', 'هارفست فارما على فيسبوك')}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-700 bg-slate-800/80 text-slate-300 transition hover:border-teal-400 hover:bg-teal-600 hover:text-white"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                      <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -167,20 +220,25 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-3 text-xs text-slate-400">
               <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
-                <a
-                  href={siteConfig.contact.mapsDirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="leading-relaxed transition hover:text-white"
-                >
-                  {t(siteConfig.contact.address, siteConfig.contact.address_ar)}
-                </a>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                <div>
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-teal-400">
+                    {t('Cairo Head Office', 'مكتب القاهرة')}
+                  </span>
+                  <a
+                    href={siteConfig.contact.mapsDirectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="leading-relaxed transition hover:text-white"
+                  >
+                    {t(siteConfig.contact.address, siteConfig.contact.address_ar)}
+                  </a>
+                </div>
               </li>
 
-              {/* Landlines */}
+              {/* Cairo Landlines */}
               <li className="flex items-start gap-2">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-slate-200">
                   {siteConfig.contact.landlines.map((line, i) => (
                     <React.Fragment key={line.display}>
@@ -190,6 +248,37 @@ export const Footer: React.FC = () => {
                       {i === 0 && <span className="text-slate-600">/</span>}
                     </React.Fragment>
                   ))}
+                </div>
+              </li>
+
+              {/* Headquarters & Warehouse — 10th of Ramadan */}
+              <li className="flex items-start gap-2 border-t border-slate-800/80 pt-3">
+                <Warehouse className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden="true" />
+                <div className="space-y-1">
+                  <span className="block text-[11px] font-bold uppercase tracking-wider text-teal-400">
+                    {t('Headquarters & Warehouse', 'المقر الرئيسي والمخازن')}
+                  </span>
+                  <a
+                    href={siteConfig.contact.headquartersWarehouse.mapsDirectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block leading-relaxed transition hover:text-white"
+                  >
+                    {t(
+                      siteConfig.contact.headquartersWarehouse.address,
+                      siteConfig.contact.headquartersWarehouse.address_ar
+                    )}
+                  </a>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-slate-200">
+                    {siteConfig.contact.headquartersWarehouse.landlines.map((line, i) => (
+                      <React.Fragment key={line.display}>
+                        <a href={`tel:${line.tel}`} className="transition hover:text-teal-400">
+                          {line.display}
+                        </a>
+                        {i === 0 && <span className="text-slate-600">/</span>}
+                      </React.Fragment>
+                    ))}
+                  </div>
                 </div>
               </li>
 

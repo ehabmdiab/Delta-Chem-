@@ -50,7 +50,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
   } = useForm<NewArticleFormData>({
     defaultValues: {
       category: 'Industry Insights',
-      author: 'Dr. Abdelhamid Aboelaly',
+      author: 'Dr. Abdelhamid Aboelala',
     },
   });
 
@@ -209,7 +209,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
                 Author
               </label>
               <Input
-                placeholder="Dr. Abdelhamid Aboelaly"
+                placeholder="Dr. Abdelhamid Aboelala"
                 className="bg-slate-850 text-white border-slate-700"
                 {...register('author')}
               />

@@ -77,7 +77,13 @@ export const ServicesClient: React.FC = () => {
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label={t('Overview', 'نظرة عامة')} tone="forest" image="/images/deltachem-global-shipping.jpg">
+      <SectionShell
+        label={t('Overview', 'نظرة عامة')}
+        tone="forest"
+        image="/images/deltachem-delivery-fleet.jpg"
+        video="/videos/harvest-3pl-partner.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark
@@ -199,7 +205,7 @@ export const ServicesClient: React.FC = () => {
       </SectionShell>
 
       {/* 3. Value-Added Capabilities */}
-      <SectionShell label={t('Capabilities', 'القدرات')} tone="navy" image="/images/deltachem-supply-logistics.jpg">
+      <SectionShell label={t('Capabilities', 'القدرات')} tone="navy" image="/images/deltachem-delivery-fleet.jpg">
         <div className="space-y-8">
           <SectionHeader
             onDark

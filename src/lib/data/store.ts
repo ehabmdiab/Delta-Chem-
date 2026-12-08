@@ -99,11 +99,17 @@ class DataStore {
 
     if (params?.search && params.search.trim().length > 0) {
       const q = params.search.toLowerCase().trim();
+      const normalizedCas = q.replace(/^cas\s*[:#-]?\s*/i, '').replace(/-/g, '');
       list = list.filter((p) => {
+        const matchesCas = p.cas_number
+          ? p.cas_number.toLowerCase().includes(q) ||
+            (normalizedCas.length >= 3 &&
+              p.cas_number.replace(/-/g, '').toLowerCase().includes(normalizedCas))
+          : false;
         return (
           p.name.toLowerCase().includes(q) ||
           p.description?.toLowerCase().includes(q) ||
-          p.cas_number?.toLowerCase().includes(q) ||
+          matchesCas ||
           p.application?.toLowerCase().includes(q) ||
           p.grade_spec?.toLowerCase().includes(q) ||
           p.pharmacopoeia_standards?.toLowerCase().includes(q) ||

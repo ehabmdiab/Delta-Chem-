@@ -70,7 +70,12 @@ export const WarehouseTelemetryCard: React.FC = () => {
   ];
 
   return (
-    <SectionShell label="Warehousing" tone="dark" image="/images/harvest-warehouse-1.webp">
+    <SectionShell
+      label="Warehousing"
+      tone="dark"
+      image="/images/deltachem-harvest-building.jpg"
+      video="/videos/harvest-pharma-promo.mp4"
+    >
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <Reveal className="space-y-6 lg:col-span-6">
           <div className="inline-flex items-center gap-3 rounded-xl bg-white px-3.5 py-2 shadow-md">

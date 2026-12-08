@@ -34,10 +34,66 @@ export const siteConfig = {
     warehousePartner: 'Harvest Pharma Logistics (Cairo)',
     warehousePartner_ar: 'لوجستيات هارفست فارما (القاهرة)',
     warehouseUrl: 'https://www.harvestpharma-eg.com',
+    headquartersWarehouse: {
+      address:
+        'Block 3L06, Al Tajamouat Industrial Park (Cairo Ismailia Desert Road), 10th of Ramadan City, Egypt',
+      address_ar:
+        'قطعة 3L06، مجمع التجمعات الصناعية (طريق القاهرة الإسماعيلية الصحراوي)، مدينة العاشر من رمضان، مصر',
+      mapsQuery:
+        'Block 3L06, Al Tajamouat Industrial Park, Cairo Ismailia Desert Road, 10th of Ramadan City, Egypt',
+      mapsEmbedUrl:
+        'https://maps.google.com/maps?q=Block+3L06,+Al+Tajamouat+Industrial+Park,+Cairo+Ismailia+Desert+Road,+10th+of+Ramadan+City,+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed',
+      mapsDirectUrl:
+        'https://www.google.com/maps/search/?api=1&query=Block+3L06,+Al+Tajamouat+Industrial+Park,+Cairo+Ismailia+Desert+Road,+10th+of+Ramadan+City,+Egypt',
+      landlines: [
+        { display: '055 4334141', tel: '+20554334141' },
+        { display: '055 4334142', tel: '+20554334142' },
+      ],
+    },
+    locations: [
+      {
+        id: 'cairo-head-office',
+        badge: 'Cairo Head Office',
+        badge_ar: 'مكتب القاهرة',
+        title: 'Cairo Head Office',
+        title_ar: 'مكتب القاهرة — جسر السويس',
+        address: '64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt',
+        address_ar: '٦٤ شارع عبد العزيز حجازي، التجاريين، جسر السويس، القاهرة، مصر',
+        landlines: [
+          { display: '0226988187', tel: '+20226988187' },
+          { display: '0226988217', tel: '+20226988217' },
+        ],
+        mapsEmbedUrl:
+          'https://maps.google.com/maps?q=64+Abdel+Aziz+Hegazy+Street,+El+Togarieen,+Gesr+El-Suez,+Cairo,+Egypt&t=&z=16&ie=UTF8&iwloc=&output=embed',
+        mapsDirectUrl:
+          'https://www.google.com/maps/search/?api=1&query=64+Abdel+Aziz+Hegazy+Street,+El+Togarieen,+Gesr+El-Suez,+Cairo,+Egypt',
+      },
+      {
+        id: 'headquarters-warehouse',
+        badge: 'Headquarters & Warehouse',
+        badge_ar: 'المقر الرئيسي والمخازن',
+        title: 'Headquarters & Warehouse — 10th of Ramadan City',
+        title_ar: 'المقر الرئيسي والمخازن — العاشر من رمضان',
+        address:
+          'Block 3L06, Al Tajamouat Industrial Park (Cairo Ismailia Desert Road), 10th of Ramadan City, Egypt',
+        address_ar:
+          'قطعة 3L06، مجمع التجمعات الصناعية (طريق القاهرة الإسماعيلية الصحراوي)، مدينة العاشر من رمضان، مصر',
+        landlines: [
+          { display: '055 4334141', tel: '+20554334141' },
+          { display: '055 4334142', tel: '+20554334142' },
+        ],
+        mapsEmbedUrl:
+          'https://maps.google.com/maps?q=Block+3L06,+Al+Tajamouat+Industrial+Park,+Cairo+Ismailia+Desert+Road,+10th+of+Ramadan+City,+Egypt&t=&z=15&ie=UTF8&iwloc=&output=embed',
+        mapsDirectUrl:
+          'https://www.google.com/maps/search/?api=1&query=Block+3L06,+Al+Tajamouat+Industrial+Park,+Cairo+Ismailia+Desert+Road,+10th+of+Ramadan+City,+Egypt',
+      },
+    ],
   },
   socials: {
-    linkedin: '',
-    facebook: '',
+    linkedin: 'https://www.linkedin.com/company/delta-for-pharmaceutical-chemicals-deltachem/',
+    facebook: 'https://www.facebook.com/people/Deltachem/61592757665093/',
+    harvestLinkedin: 'https://www.linkedin.com/company/harvest-pharma/',
+    harvestFacebook: 'https://www.facebook.com/people/Harvest-pharma/61592903998227/',
     whatsappPrimary: 'https://wa.me/201003875503',
     whatsappSecondary: 'https://wa.me/201210110609',
   },

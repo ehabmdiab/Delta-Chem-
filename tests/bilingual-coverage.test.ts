@@ -26,6 +26,28 @@ describe('Bilingual Localization & Official Contact Coverage', () => {
     expect(SITE_CONFIG.contact.workingHours_ar).toBeDefined();
     expect(SITE_CONFIG.contact.hours_ar).toBeDefined();
     expect(SITE_CONFIG.contact.warehousePartner_ar).toBeDefined();
+
+    expect(SITE_CONFIG.contact.headquartersWarehouse.address).toContain(
+      'Block 3L06, Al Tajamouat Industrial Park'
+    );
+    expect(SITE_CONFIG.contact.headquartersWarehouse.address).toContain('10th of Ramadan City');
+    expect(SITE_CONFIG.contact.headquartersWarehouse.address_ar).toContain('3L06');
+    expect(SITE_CONFIG.contact.headquartersWarehouse.landlines.map((l) => l.display)).toEqual([
+      '055 4334141',
+      '055 4334142',
+    ]);
+    expect(SITE_CONFIG.contact.headquartersWarehouse.mapsEmbedUrl).toContain(
+      'Al+Tajamouat+Industrial+Park'
+    );
+    expect(SITE_CONFIG.contact.headquartersWarehouse.mapsDirectUrl).toContain(
+      '10th+of+Ramadan+City'
+    );
+
+    expect(SITE_CONFIG.contact.locations).toHaveLength(2);
+    expect(SITE_CONFIG.contact.locations.map((loc) => loc.id)).toEqual([
+      'cairo-head-office',
+      'headquarters-warehouse',
+    ]);
   });
 
   it('should have Arabic translations for all 4 sector categories', () => {

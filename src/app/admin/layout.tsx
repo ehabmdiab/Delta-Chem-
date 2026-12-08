@@ -58,7 +58,7 @@ export default function AdminLayout({
                 AA
               </div>
               <div className="hidden md:block text-left text-xs">
-                <span className="font-semibold text-white block">Dr. Abdelhamid Aboelaly</span>
+                <span className="font-semibold text-white block">Dr. Abdelhamid Aboelala</span>
                 <span className="text-[10px] text-slate-400">Managing Director / Admin</span>
               </div>
             </div>

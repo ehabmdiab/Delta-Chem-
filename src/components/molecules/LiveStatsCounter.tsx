@@ -103,8 +103,8 @@ export const LiveStatsCounter: React.FC = () => {
         suffix="+"
         label="Years Chemical Leadership"
         labelAr="أكثر من ٢٠ عاماً من الريادة الكيميائية"
-        sublabel="Founded by Dr. Abdelhamid Aboelaly"
-        sublabelAr="تأسست بقيادة د. عبدالحميد أبو العلي"
+        sublabel="Founded by Dr. Abdelhamid Aboelala"
+        sublabelAr="تأسست بقيادة د. عبدالحميد أبو العلا"
         icon={Award}
       />
       <CounterItem

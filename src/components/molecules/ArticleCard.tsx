@@ -31,7 +31,7 @@ export const ArticleCard: React.FC<{ article: Article }> = ({ article }) => {
   const localizedCategory = t(article.category, CATEGORY_MAP[article.category] || article.category);
   const localizedAuthor = t(
     article.author,
-    article.author.includes('Abdelhamid') ? 'د. عبدالحميد أبو العلي' : article.author
+    article.author.includes('Abdelhamid') ? 'د. عبدالحميد أبو العلا' : article.author
   );
 
   return (

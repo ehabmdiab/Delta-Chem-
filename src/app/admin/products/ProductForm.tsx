@@ -76,7 +76,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       grade_spec: initialData?.grade_spec || 'Pharma Grade',
       pharmacopoeia_standards: initialData?.pharmacopoeia_standards || 'USP / BP / EP',
       availability_status: initialData?.availability_status || 'Available in Stock',
-      packaging: initialData?.packaging || '25 kg fiber drum',
+      packaging: initialData?.packaging || 'On request',
       industry: initialData?.industry || 'Pharmaceutical Manufacturing',
       application: initialData?.application || '',
       description: initialData?.description || '',

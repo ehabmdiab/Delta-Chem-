@@ -10,6 +10,7 @@ import { Input } from '@/components/atoms/Input';
 import { Select } from '@/components/atoms/Select';
 import { RfqModal } from '@/components/molecules/RfqModal';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
 import { SPRING_SNAPPY, CROSSFADE_REDUCED } from '@/lib/motion';
 import {
   Search,
@@ -28,6 +29,7 @@ interface ProductFilterPanelProps {
   categories: Category[];
   initialCategorySlug?: string;
   initialSearchQuery?: string;
+  initialGroup?: string;
   hideCategoryPills?: boolean;
 }
 
@@ -38,13 +40,14 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
   categories,
   initialCategorySlug,
   initialSearchQuery,
+  initialGroup,
   hideCategoryPills = false,
 }) => {
   const { t, locale } = useLanguage();
   const reduceMotion = useReducedMotion();
   const [search, setSearch] = useState(initialSearchQuery || '');
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategorySlug || 'all');
-  const [selectedGroup, setSelectedGroup] = useState<string>('all');
+  const [selectedGroup, setSelectedGroup] = useState<string>(initialGroup || 'all');
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
   const [page, setPage] = useState<number>(1);
   const [rfqProduct, setRfqProduct] = useState<Product | null>(null);
@@ -56,19 +59,35 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
     return initialProducts.filter((p) => p.category_id === cat.id);
   }, [initialProducts, categories, selectedCategory]);
 
-  const groupOptions = useMemo(() => {
-    const unique = Array.from(
+  const groupCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of sectorScopedProducts) {
+      if (p.application && p.application.trim().length > 0) {
+        counts[p.application] = (counts[p.application] ?? 0) + 1;
+      }
+    }
+    return counts;
+  }, [sectorScopedProducts]);
+
+  const uniqueGroups = useMemo(() => {
+    return Array.from(
       new Set(
         sectorScopedProducts
           .map((p) => p.application)
           .filter((val): val is string => Boolean(val && val.trim().length > 0))
       )
     );
+  }, [sectorScopedProducts]);
+
+  const groupOptions = useMemo(() => {
     return [
-      { label: t('All Product Groups', 'كل المجموعات الفرعية'), value: 'all' },
-      ...unique.map((g) => ({ label: g, value: g })),
+      { label: t('All Function Groups / Classes', 'كل المجموعات والتصنيفات'), value: 'all' },
+      ...uniqueGroups.map((g) => ({
+        label: `${t(g, GROUP_LABELS_AR[g] ?? g)} (${groupCounts[g] ?? 0})`,
+        value: g,
+      })),
     ];
-  }, [sectorScopedProducts, t]);
+  }, [uniqueGroups, groupCounts, t]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -88,14 +107,33 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
 
       if (search.trim()) {
         const q = search.toLowerCase().trim();
+        const normalizedCasQuery = q.replace(/^cas\s*[:#-]?\s*/i, '').replace(/-/g, '');
         const matchesName = product.name.toLowerCase().includes(q);
         const matchesAr = product.name_ar?.toLowerCase().includes(q) || false;
+        const matchesCas = product.cas_number
+          ? product.cas_number.toLowerCase().includes(q) ||
+            (normalizedCasQuery.length >= 3 &&
+              product.cas_number.replace(/-/g, '').toLowerCase().includes(normalizedCasQuery))
+          : false;
         const matchesStd = product.pharmacopoeia_standards?.toLowerCase().includes(q) || false;
         const matchesPack = product.packaging?.toLowerCase().includes(q) || false;
         const matchesGroup = product.application?.toLowerCase().includes(q) || false;
+        const matchesGroupAr =
+          (product.application &&
+            GROUP_LABELS_AR[product.application]?.toLowerCase().includes(q)) ||
+          false;
         const matchesDesc = product.description?.toLowerCase().includes(q) || false;
 
-        if (!matchesName && !matchesAr && !matchesStd && !matchesPack && !matchesGroup && !matchesDesc) {
+        if (
+          !matchesName &&
+          !matchesAr &&
+          !matchesCas &&
+          !matchesStd &&
+          !matchesPack &&
+          !matchesGroup &&
+          !matchesGroupAr &&
+          !matchesDesc
+        ) {
           return false;
         }
       }
@@ -141,8 +179,8 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
                 setPage(1);
               }}
               placeholder={t(
-                'Search by raw material name, pharmacopoeia (USP/BP/EP), or packing...',
-                'ابحث باسم الخامة أو دستور الأدوية (USP/BP/EP) أو التعبئة...'
+                'Search by product name, CAS number, function group, or available grades...',
+                'ابحث باسم الخامة أو رقم CAS أو المجموعة الوظيفية أو الدرجات المتاحة...'
               )}
               leftIcon={<Search className="h-4 w-4 text-slate-400" />}
             />
@@ -151,6 +189,7 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
           <div className="w-full md:w-72">
             <Select
               value={selectedGroup}
+              aria-label={t('Filter by function group or class', 'تصفية حسب المجموعة الوظيفية أو التصنيف')}
               onChange={(e) => {
                 setSelectedGroup(e.target.value);
                 setPage(1);
@@ -195,7 +234,9 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
               })}
             </div>
 
-            {(search || (!hideCategoryPills && selectedCategory !== 'all') || selectedGroup !== 'all') && (
+            {(search ||
+              (!hideCategoryPills && selectedCategory !== 'all') ||
+              selectedGroup !== 'all') && (
               <Button
                 variant="outline"
                 size="md"
@@ -213,12 +254,13 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
         {!hideCategoryPills && (
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
             <span className="mr-1 flex items-center gap-1 text-xs font-semibold text-slate-400">
-              <Filter className="h-3.5 w-3.5" />
+              <Filter className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t('Sector:', 'القطاع:')}</span>
             </span>
 
             <button
               type="button"
+              aria-pressed={selectedCategory === 'all'}
               onClick={() => handleCategoryChange('all')}
               className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
                 selectedCategory === 'all'
@@ -233,6 +275,7 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
               <button
                 type="button"
                 key={cat.id}
+                aria-pressed={selectedCategory === cat.slug}
                 onClick={() => handleCategoryChange(cat.slug)}
                 className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
                   selectedCategory === cat.slug
@@ -241,6 +284,51 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
                 }`}
               >
                 {t(cat.name, cat.name_ar)} ({categoryCounts[cat.id] ?? 0})
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Function Group / Class Filter Pills */}
+        {(selectedCategory !== 'all' || hideCategoryPills) && uniqueGroups.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+            <span className="mr-1 flex items-center gap-1 text-xs font-semibold text-slate-400">
+              <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('Group / Class:', 'المجموعة / التصنيف:')}</span>
+            </span>
+
+            <button
+              type="button"
+              aria-pressed={selectedGroup === 'all'}
+              onClick={() => {
+                setSelectedGroup('all');
+                setPage(1);
+              }}
+              className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
+                selectedGroup === 'all'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              {t('All Groups', 'كل المجموعات')} ({sectorScopedProducts.length})
+            </button>
+
+            {uniqueGroups.map((grp) => (
+              <button
+                type="button"
+                key={grp}
+                aria-pressed={selectedGroup === grp}
+                onClick={() => {
+                  setSelectedGroup(grp);
+                  setPage(1);
+                }}
+                className={`cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
+                  selectedGroup === grp
+                    ? 'bg-teal-700 text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {t(grp, GROUP_LABELS_AR[grp] ?? grp)} ({groupCounts[grp] ?? 0})
               </button>
             ))}
           </div>
@@ -272,14 +360,27 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
           </div>
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
-            <table className="w-full min-w-[720px] border-collapse text-left text-sm rtl:text-right">
+            <table className="w-full min-w-[760px] border-collapse text-left text-sm rtl:text-right">
               <thead>
                 <tr className="border-b border-slate-200 bg-teal-900 text-xs font-bold uppercase tracking-wider text-white rtl:normal-case rtl:tracking-normal">
-                  <th className="px-5 py-3.5">{t('Product Name', 'اسم الخامة')}</th>
-                  <th className="px-4 py-3.5">{t('Sector / Group', 'القطاع / المجموعة')}</th>
-                  <th className="px-4 py-3.5">{t('Standard', 'الدستور')}</th>
-                  <th className="px-4 py-3.5">{t('Packing', 'التعبئة')}</th>
-                  <th className="px-5 py-3.5 text-center">{t('Inquiry', 'تسعير')}</th>
+                  <th scope="col" className="px-5 py-3.5">
+                    {t('Product Name', 'اسم الخامة')}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    {t('Sector / Group', 'القطاع / المجموعة')}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    {t('Available Grades', 'الدرجات المتاحة')}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    {t('CAS No.', 'رقم CAS')}
+                  </th>
+                  <th scope="col" className="px-4 py-3.5">
+                    {t('Packing', 'التعبئة')}
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 text-center">
+                    {t('Inquiry', 'تسعير')}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -300,13 +401,25 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
                       <span className="block font-semibold text-teal-800">
                         {product.category ? t(product.category.name, product.category.name_ar) : ''}
                       </span>
-                      <span className="text-slate-500">{product.application}</span>
+                      <span className="text-slate-500">
+                        {product.application
+                          ? t(
+                              product.application,
+                              GROUP_LABELS_AR[product.application] ?? product.application
+                            )
+                          : ''}
+                      </span>
                     </td>
                     <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-800">
                       {product.pharmacopoeia_standards}
                     </td>
+                    <td className="px-4 py-3.5 font-mono text-xs text-slate-600">
+                      {product.cas_number || '—'}
+                    </td>
                     <td className="px-4 py-3.5 font-mono text-xs text-slate-700">
-                      {product.packaging}
+                      {product.packaging === 'On request'
+                        ? t('On request', 'عند الطلب')
+                        : product.packaging}
                     </td>
                     <td className="px-5 py-3.5 text-center">
                       <Button

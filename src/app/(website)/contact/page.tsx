@@ -2,9 +2,9 @@ import { Metadata } from 'next';
 import { ContactPageClient } from './ContactPageClient';
 
 export const metadata: Metadata = {
-  title: 'Contact DELTACHEM | Cairo Head Office & Sales Desk',
+  title: 'Contact DELTACHEM | Cairo Office, 10th of Ramadan HQ & Warehouse',
   description:
-    'Contact DELTACHEM at 64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt. Tel: 0226988187 / 0226988217. Mobile & WhatsApp: 01003875503 / 01210110609.',
+    'Contact DELTACHEM Cairo Head Office (64 Abdel Aziz Hegazy St, Gesr El-Suez, Tel: 0226988187 / 0226988217) and Headquarters & Warehouse (Block 3L06, Al Tajamouat Industrial Park, 10th of Ramadan City, Tel: 055 4334141 / 055 4334142).',
 };
 
 export default function ContactPage() {

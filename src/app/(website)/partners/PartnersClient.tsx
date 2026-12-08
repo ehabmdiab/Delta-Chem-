@@ -36,7 +36,13 @@ export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => 
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label={t('Overview', 'نظرة عامة')} tone="forest" image="/images/deltachem-global-shipping.jpg">
+      <SectionShell
+        label={t('Overview', 'نظرة عامة')}
+        tone="forest"
+        image="/images/poster-pharmaconex.jpg"
+        video="/videos/deltachem-pharmaconex.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark
@@ -166,7 +172,7 @@ export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => 
       </SectionShell>
 
       {/* 4. Standards CTA */}
-      <SectionShell label={t('Criteria', 'المعايير')} tone="forest" image="/images/bg-cairo-dusk.jpg">
+      <SectionShell label={t('Criteria', 'المعايير')} tone="forest" image="/images/deltachem-global-shipping.jpg">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <Reveal className="space-y-5 lg:col-span-6">
             <SectionHeader

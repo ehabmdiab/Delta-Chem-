@@ -8,6 +8,7 @@ import { Badge } from '@/components/atoms/Badge';
 import { ProductDetailClient } from './ProductDetailClient';
 import { FileText, Warehouse, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
 
 export const ProductDetailPageClient: React.FC<{ product: Product }> = ({ product }) => {
   const { t, locale } = useLanguage();
@@ -95,30 +96,45 @@ export const ProductDetailPageClient: React.FC<{ product: Product }> = ({ produc
             <div className="grid grid-cols-1 gap-4 text-xs md:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <span className="mb-1 block font-semibold text-slate-400">
-                  {t('Standard', 'الدستور المعتمد')}
+                  {t('Available Grades / Standard', 'الدرجات المتاحة')}
                 </span>
                 <span className="text-sm font-bold text-slate-800">
-                  {product.pharmacopoeia_standards || t('Pharmacopoeial Standard', 'مواصفة قياسية')}
+                  {product.pharmacopoeia_standards || t('Available on request', 'متاحة عند الطلب')}
                 </span>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <span className="mb-1 block font-semibold text-slate-400">
-                  {t('Standard Packing', 'التعبئة القياسية')}
+                  {t('Packing', 'التعبئة')}
                 </span>
                 <span className="font-mono text-sm font-bold text-slate-800">
-                  {product.packaging || t('Standard Drum / Bag', 'عبوة قياسية')}
+                  {product.packaging === 'On request'
+                    ? t('On request', 'عند الطلب')
+                    : product.packaging || t('On request', 'عند الطلب')}
                 </span>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <span className="mb-1 block font-semibold text-slate-400">
-                  {t('Product Group', 'التصنيف الفرعي')}
+                  {t('Function Group / Class', 'المجموعة الوظيفية / التصنيف')}
                 </span>
                 <span className="text-sm font-bold text-slate-800">
-                  {product.application || t('Industrial Formulation', 'صياغة صناعية')}
+                  {product.application
+                    ? t(product.application, GROUP_LABELS_AR[product.application] ?? product.application)
+                    : t('Industrial Formulation', 'صياغة صناعية')}
                 </span>
               </div>
+
+              {product.cas_number && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <span className="mb-1 block font-semibold text-slate-400">
+                    {t('CAS Number', 'رقم CAS')}
+                  </span>
+                  <span className="font-mono text-sm font-bold text-slate-800">
+                    {product.cas_number}
+                  </span>
+                </div>
+              )}
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <span className="mb-1 block font-semibold text-slate-400">

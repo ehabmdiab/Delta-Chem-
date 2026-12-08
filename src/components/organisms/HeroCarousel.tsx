@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence, useReducedMotion, type PanInfo } from 'motion/react';
@@ -34,6 +34,7 @@ interface Slide {
   titleRest: Bilingual;
   description: Bilingual;
   image: string;
+  video?: string;
   primaryCtaText: Bilingual;
   primaryCtaHref: string;
   secondaryCtaText: Bilingual;
@@ -60,6 +61,7 @@ const SLIDES: Slide[] = [
       ar: 'نورد الخامات البشرية والبيطرية وخامات مستحضرات التجميل والمكملات الغذائية في عبوات وبراميل قياسية معتمدة.',
     },
     image: '/images/deltachem-raw-drums.jpg',
+    video: '/videos/harvest-storage-conditions.mp4',
     primaryCtaText: { en: 'Explore Product List', ar: 'استعراض قائمة الخامات' },
     primaryCtaHref: '/products',
     secondaryCtaText: { en: 'Request Commercial Quote', ar: 'طلب تسعير ومواصفات' },
@@ -86,7 +88,8 @@ const SLIDES: Slide[] = [
       en: 'Validated pharmaceutical storage with continuous thermal monitoring and prompt dispatch across Egypt.',
       ar: 'مخازن دوائية معتمدة ومجهزة برصد مستمر للحرارة والرطوبة لضمان التوريد الفوري لمصانع مصر.',
     },
-    image: '/images/harvest-warehouse-1.webp',
+    image: '/images/deltachem-harvest-building.jpg',
+    video: '/videos/deltachem-harvest-drone.mp4',
     primaryCtaText: { en: 'Explore Warehousing', ar: 'مواصفات المخازن والإمداد' },
     primaryCtaHref: '/supply-chain',
     secondaryCtaText: { en: 'Inquire on Local Stock', ar: 'طلب تسعير مخزون محلي' },
@@ -114,6 +117,7 @@ const SLIDES: Slide[] = [
       ar: 'نربط كبرى المصانع العالمية بالمصانع المصرية عبر الوكالة التجارية المباشرة والمخزون المحلي المعتمد.',
     },
     image: '/images/deltachem-global-shipping.jpg',
+    video: '/videos/deltachem-pharmaconex.mp4',
     primaryCtaText: { en: 'Our Supply Models', ar: 'نماذج التوريد والوكالة' },
     primaryCtaHref: '/services',
     secondaryCtaText: { en: 'Partner With Us', ar: 'طلب شراكة وتوريد' },
@@ -124,7 +128,19 @@ const SLIDES: Slide[] = [
   },
 ];
 
-const QUICK_TERMS = ['Amoxicillin', 'Paracetamol', 'Tylosin Tartrate', 'Ascorbic Acid', 'Carbomer 940'];
+export const QUICK_TERMS = [
+  'Amoxicillin',
+  'Paracetamol',
+  'Tylosin Tartrate',
+  'Ascorbic Acid',
+  'Carbomer 940',
+  'Lactose',
+  'Doxycycline',
+  'Amprolium',
+  'Niacinamide',
+  'Hyaluronic Acid',
+  'Collagen',
+];
 
 export const HeroCarousel: React.FC = () => {
   const { t, dir } = useLanguage();
@@ -134,6 +150,7 @@ export const HeroCarousel: React.FC = () => {
   const [isUserPaused, setIsUserPaused] = useState(false);
   const [isRfqOpen, setIsRfqOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -150,6 +167,33 @@ export const HeroCarousel: React.FC = () => {
   }, [reduceMotion, isHovered, isUserPaused, nextSlide]);
 
   const active = SLIDES[currentSlide];
+  const wasPausedRef = useRef(false);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+    const shouldPause = isUserPaused || Boolean(reduceMotion);
+    if (shouldPause) {
+      wasPausedRef.current = true;
+      try {
+        el.pause?.();
+      } catch {
+        // Ignore pause errors in non-media test environments
+      }
+      return;
+    }
+    if (wasPausedRef.current) {
+      wasPausedRef.current = false;
+      try {
+        const playPromise = el.play?.();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      } catch {
+        // Ignore autoplay rejections in restricted environments
+      }
+    }
+  }, [isUserPaused, reduceMotion, active.id]);
 
   const goSearch = (term: string) => {
     window.location.href = withBasePath(`/products?search=${encodeURIComponent(term)}`);
@@ -187,15 +231,34 @@ export const HeroCarousel: React.FC = () => {
             transition={reduceMotion ? CROSSFADE_REDUCED : SPRING_SMOOTH}
             className="pointer-events-none absolute inset-0 z-0"
           >
-            <Image
-              src={active.image}
-              alt=""
-              fill
-              priority={currentSlide === 0}
-              fetchPriority={currentSlide === 0 ? 'high' : undefined}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
+            {active.video && !reduceMotion ? (
+              <video
+                key={active.video}
+                ref={videoRef}
+                autoPlay={!isUserPaused}
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                width={1280}
+                height={720}
+                preload="metadata"
+                poster={withBasePath(active.image)}
+                className="h-full w-full object-cover object-center"
+              >
+                <source src={withBasePath(active.video)} type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={active.image}
+                alt=""
+                fill
+                priority={currentSlide === 0}
+                fetchPriority={currentSlide === 0 ? 'high' : undefined}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-r from-teal-950/95 via-teal-950/80 to-teal-950/40" />
             <div className="absolute inset-0 bg-gradient-to-t from-teal-950/85 via-transparent to-teal-950/40" />
           </motion.div>
@@ -246,8 +309,8 @@ export const HeroCarousel: React.FC = () => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     aria-label={t('Search raw materials', 'ابحث في الخامات')}
                     placeholder={t(
-                      'Search raw material or pharmacopoeia (USP / BP / EP)...',
-                      'ابحث باسم الخامة أو الدستور الدوائي (USP / BP / EP)...'
+                      'Search product, CAS number, or available grades (BP / USP / EP)...',
+                      'ابحث باسم الخامة أو رقم CAS أو الدرجات المتاحة (BP / USP / EP)...'
                     )}
                     className="w-full bg-transparent px-1 text-sm text-white placeholder:text-slate-300 focus:outline-none sm:text-base"
                   />
@@ -256,7 +319,7 @@ export const HeroCarousel: React.FC = () => {
                   </Button>
                 </form>
 
-                <div className="hidden flex-wrap items-center gap-2 text-xs sm:flex">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="font-medium text-slate-300">{t('Quick lookup:', 'بحث سريع:')}</span>
                   {QUICK_TERMS.map((term) => (
                     <button

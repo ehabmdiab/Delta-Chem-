@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { Category, Product } from '@/types';
 import { Container } from '@/components/atoms/Container';
 import { Button } from '@/components/atoms/Button';
@@ -13,6 +14,29 @@ interface DivisionPageClientProps {
   category: Category;
   products: Product[];
 }
+
+interface DivisionCatalogProps {
+  category: Category;
+  products: Product[];
+}
+
+const DivisionCatalogWithQuery: React.FC<DivisionCatalogProps> = ({ category, products }) => {
+  const params = useSearchParams();
+  const group = params.get('group') ?? undefined;
+  const search = params.get('search') ?? undefined;
+
+  return (
+    <ProductFilterPanel
+      key={`${category.slug}|${group ?? ''}|${search ?? ''}`}
+      initialProducts={products}
+      categories={[category]}
+      initialCategorySlug={category.slug}
+      initialGroup={group}
+      initialSearchQuery={search}
+      hideCategoryPills
+    />
+  );
+};
 
 export const DivisionPageClient: React.FC<DivisionPageClientProps> = ({
   category,
@@ -76,12 +100,18 @@ export const DivisionPageClient: React.FC<DivisionPageClientProps> = ({
         </div>
 
         {/* Scoped Filterable & Paginated Catalog */}
-        <ProductFilterPanel
-          initialProducts={products}
-          categories={[category]}
-          initialCategorySlug={category.slug}
-          hideCategoryPills
-        />
+        <Suspense
+          fallback={
+            <ProductFilterPanel
+              initialProducts={products}
+              categories={[category]}
+              initialCategorySlug={category.slug}
+              hideCategoryPills
+            />
+          }
+        >
+          <DivisionCatalogWithQuery category={category} products={products} />
+        </Suspense>
       </Container>
     </div>
   );

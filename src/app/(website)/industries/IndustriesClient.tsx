@@ -64,7 +64,7 @@ export const IndustriesClient: React.FC = () => {
       id: 'cosmetics',
       label: t('Cosmetics', 'التجميل'),
       tone: 'navy' as const,
-      image: '/images/deltachem-supply-logistics.jpg',
+      image: '/images/deltachem-formulations.jpg',
       title: t('Cosmetics Raw Materials', 'خامات مستحضرات التجميل'),
       tagline: t('Carbomers, UV Filters & Cosmetic Bases', 'كاربومير وفلاتر شمس وقواعد تجميلية'),
       desc: t(
@@ -106,7 +106,13 @@ export const IndustriesClient: React.FC = () => {
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label={t('Overview', 'نظرة عامة')} tone="forest" image="/images/deltachem-raw-drums.jpg">
+      <SectionShell
+        label={t('Overview', 'نظرة عامة')}
+        tone="forest"
+        image="/images/deltachem-raw-drums.jpg"
+        video="/videos/harvest-storage-conditions.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark

@@ -64,6 +64,9 @@ export const HomeAbout: React.FC = () => {
               <p className="text-xs font-extrabold uppercase tracking-widest text-lime-300">
                 USP · BP · EP · CPV · FCC
               </p>
+              <p className="mt-1 text-xs text-slate-100 sm:text-sm">
+                {t('25KG Fiber & HDPE Drums · Factory-Sealed Batches', 'براميل ٢٥ كجم محكمة الإغلاق ومعتمدة')}
+              </p>
             </div>
           </div>
         </Reveal>

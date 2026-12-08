@@ -19,6 +19,7 @@ import { Button } from '@/components/atoms/Button';
 import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Reveal } from '@/components/molecules/Reveal';
+import { siteConfig } from '@/config/site';
 import { useLanguage } from '@/components/providers/LanguageContext';
 
 export const SupplyChainClient: React.FC = () => {
@@ -60,7 +61,13 @@ export const SupplyChainClient: React.FC = () => {
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label={t('Overview', 'نظرة عامة')} tone="navy" image="/images/harvest-warehouse-1.webp">
+      <SectionShell
+        label={t('Overview', 'نظرة عامة')}
+        tone="navy"
+        image="/images/deltachem-harvest-building.jpg"
+        video="/videos/deltachem-harvest-drone.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark
@@ -72,14 +79,14 @@ export const SupplyChainClient: React.FC = () => {
               'عبر شركتنا الشقيقة هارفست فارما، تُحفظ الخامات في مخازن دوائية معتمدة ومضبوطة الحرارة مع تسليم سريع لمصانع مصر.'
             )}
           />
-          <div className="flex flex-wrap justify-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link href="/request-a-quote">
               <Button size="lg" variant="teal" className="px-7 font-bold shadow-xl">
                 <span>{t('Inquire on Local Stock', 'استفسار عن المخزون المحلي')}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </Button>
             </Link>
-            <a href="https://www.harvestpharma-eg.com" target="_blank" rel="noopener noreferrer">
+            <a href={siteConfig.contact.warehouseUrl} target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
                 variant="outline"
@@ -89,6 +96,30 @@ export const SupplyChainClient: React.FC = () => {
                 <ExternalLink className="h-4 w-4" />
               </Button>
             </a>
+            <div className="flex items-center gap-2">
+              <a
+                href={siteConfig.socials.harvestLinkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('Harvest Pharma on LinkedIn', 'هارفست فارما على لينكدإن')}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:border-teal-300 hover:bg-teal-600"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.socials.harvestFacebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('Harvest Pharma on Facebook', 'هارفست فارما على فيسبوك')}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-white/10 text-white backdrop-blur-md transition hover:border-teal-300 hover:bg-teal-600"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                </svg>
+              </a>
+            </div>
           </div>
         </Reveal>
       </SectionShell>
@@ -247,7 +278,12 @@ export const SupplyChainClient: React.FC = () => {
       </SectionShell>
 
       {/* 4. Distribution Fleet */}
-      <SectionShell label={t('Distribution', 'التوزيع والشحن')} tone="forest" image="/images/deltachem-supply-logistics.jpg">
+      <SectionShell
+        label={t('Distribution', 'التوزيع والشحن')}
+        tone="forest"
+        image="/images/deltachem-delivery-fleet.jpg"
+        video="/videos/harvest-receiving-dispatch.mp4"
+      >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <Reveal className="space-y-5 lg:col-span-6">
             <SectionHeader

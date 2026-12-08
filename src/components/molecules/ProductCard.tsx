@@ -7,6 +7,7 @@ import { Badge } from '@/components/atoms/Badge';
 import { Button } from '@/components/atoms/Button';
 import { RfqModal } from '@/components/molecules/RfqModal';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
 import { ArrowRight, Sparkles } from 'lucide-react';
 
 export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
@@ -47,7 +48,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
           <div className="mb-5 space-y-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3.5 text-xs">
             {product.pharmacopoeia_standards && (
               <div className="flex items-center justify-between gap-3">
-                <span className="font-medium text-slate-500">{t('Standard:', 'الدستور:')}</span>
+                <span className="font-medium text-slate-500">{t('Standard:', 'الدرجات المتاحة:')}</span>
                 <span className="rounded border border-slate-200/70 bg-white px-2 py-0.5 text-right font-bold text-slate-900">
                   {product.pharmacopoeia_standards}
                 </span>
@@ -56,8 +57,13 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
             {product.packaging && (
               <div className="flex items-center justify-between gap-3">
                 <span className="font-medium text-slate-500">{t('Packing:', 'التعبئة:')}</span>
-                <span className="truncate font-mono font-semibold text-slate-700" title={product.packaging}>
-                  {product.packaging}
+                <span
+                  className="truncate font-mono font-semibold text-slate-700"
+                  title={product.packaging}
+                >
+                  {product.packaging === 'On request'
+                    ? t('On request', 'عند الطلب')
+                    : product.packaging}
                 </span>
               </div>
             )}
@@ -65,8 +71,14 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
               <div className="flex items-center justify-between gap-3">
                 <span className="font-medium text-slate-500">{t('Group:', 'التصنيف:')}</span>
                 <span className="truncate font-medium text-slate-700" title={product.application}>
-                  {product.application}
+                  {t(product.application, GROUP_LABELS_AR[product.application] ?? product.application)}
                 </span>
+              </div>
+            )}
+            {product.cas_number && (
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-medium text-slate-500">{t('CAS:', 'رقم CAS:')}</span>
+                <span className="font-mono font-semibold text-slate-700">{product.cas_number}</span>
               </div>
             )}
           </div>

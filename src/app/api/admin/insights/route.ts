@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       excerpt: body.excerpt || null,
       body: body.body || '<p></p>',
       featured_image: body.featured_image || null,
-      author: body.author || 'Dr. Abdelhamid Aboelaly',
+      author: body.author || 'Dr. Abdelhamid Aboelala',
       category: body.category || 'Industry Insights',
       is_published: body.is_published ?? true,
       published_at: body.published_at || new Date().toISOString(),

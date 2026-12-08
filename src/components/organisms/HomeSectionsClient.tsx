@@ -91,14 +91,14 @@ export const HomeSectionsClient: React.FC<{ articles: Article[] }> = ({ articles
                     {t('Executive Leadership', 'القيادة التنفيذية')}
                   </h3>
                   <p className="text-sm font-medium text-slate-600">
-                    {t('Dr. Abdelhamid Aboelaly — Managing Director', 'د. عبدالحميد أبو العلي — المدير العام')}
+                    {t('Dr. Abdelhamid Aboelala — Managing Director', 'د. عبدالحميد أبو العلا — المدير العام')}
                   </p>
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
                 {t(
-                  'Led by Dr. Abdelhamid Aboelaly with 20+ years in chemical sourcing, MBA governance, and a Doctorate in Quality Management.',
-                  'تُدار الشركة بقيادة د. عبدالحميد أبو العلي بخبرة تتجاوز ٢٠ عاماً في استيراد الكيماويات وماجستير MBA ودكتوراه في إدارة الجودة.'
+                  'Led by Dr. Abdelhamid Aboelala with 20+ years in chemical sourcing, MBA governance, and a Doctorate in Quality Management.',
+                  'تُدار الشركة بقيادة د. عبدالحميد أبو العلا بخبرة تتجاوز ٢٠ عاماً في استيراد الكيماويات وماجستير MBA ودكتوراه في إدارة الجودة.'
                 )}
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

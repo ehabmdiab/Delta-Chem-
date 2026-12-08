@@ -12,6 +12,7 @@ import {
   ArrowRight,
   TrendingUp,
   FlaskConical,
+  Warehouse,
 } from 'lucide-react';
 import { Button } from '@/components/atoms/Button';
 import { SectionShell } from '@/components/molecules/SectionShell';
@@ -26,7 +27,13 @@ export const AboutClient: React.FC = () => {
   return (
     <>
       {/* 1. Hero */}
-      <SectionShell label="Profile" tone="forest" image="/images/deltachem-supply-logistics.jpg">
+      <SectionShell
+        label="Profile"
+        tone="forest"
+        image="/images/deltachem-global-shipping.jpg"
+        video="/videos/deltachem-overview.mp4"
+        eagerVideo
+      >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
             onDark
@@ -67,7 +74,7 @@ export const AboutClient: React.FC = () => {
                 <Award className="h-7 w-7" aria-hidden="true" />
               </div>
               <h3 className="text-2xl font-extrabold text-slate-900">
-                {t('Dr. Abdelhamid Aboelaly', 'د. عبدالحميد أبو العلي')}
+                {t('Dr. Abdelhamid Aboelala', 'د. عبدالحميد أبو العلا')}
               </h3>
               <p className="mt-1 text-xs font-bold uppercase tracking-wider text-teal-700">
                 {t('Founder & Managing Director', 'المؤسس والمدير العام')}
@@ -127,7 +134,12 @@ export const AboutClient: React.FC = () => {
       </SectionShell>
 
       {/* 3. Sister Company: Harvest Pharma */}
-      <SectionShell label="Harvest Pharma" tone="navy" image="/images/harvest-warehouse-2.jpg">
+      <SectionShell
+        label="Harvest Pharma"
+        tone="navy"
+        image="/images/deltachem-harvest-building.jpg"
+        video="/videos/harvest-pharma-promo.mp4"
+      >
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <Reveal className="space-y-5 lg:col-span-8">
             <SectionHeader
@@ -172,6 +184,30 @@ export const AboutClient: React.FC = () => {
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                 </Button>
               </Link>
+              <div className="mt-4 flex items-center justify-center gap-2.5">
+                <a
+                  href={SITE_CONFIG.socials.harvestLinkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('Harvest Pharma on LinkedIn', 'هارفست فارما على لينكدإن')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition hover:border-teal-400 hover:bg-teal-600"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.harvestFacebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('Harvest Pharma on Facebook', 'هارفست فارما على فيسبوك')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition hover:border-teal-400 hover:bg-teal-600"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -233,8 +269,8 @@ export const AboutClient: React.FC = () => {
               eyebrow={t('National Coverage', 'التغطية الجغرافية')}
               title={t('Serving Industrial Zones Across Egypt', 'خدمة جميع المناطق الصناعية في مصر')}
               description={t(
-                'From our Cairo Head Office to Egypt’s major pharmaceutical and manufacturing hubs.',
-                'من مقرنا الرئيسي بالقاهرة نغطي كافة المدن والمناطق الصناعية الدوائية في مصر.'
+                'From our Cairo Head Office and 10th of Ramadan Headquarters & Warehouse to Egypt’s major pharmaceutical and manufacturing hubs.',
+                'من مكتبنا بالقاهرة ومقرنا الرئيسي ومخازننا بالعاشر من رمضان نغطي كافة المناطق الصناعية الدوائية في مصر.'
               )}
             />
             <div className="grid grid-cols-2 gap-3 text-sm">
@@ -244,7 +280,9 @@ export const AboutClient: React.FC = () => {
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <h4 className="font-extrabold text-teal-900">{t('10th of Ramadan', 'العاشر من رمضان')}</h4>
-                <p className="mt-1 text-xs text-slate-600">{t('Pharmaceutical industrial parks', 'المناطق الصناعية الدوائية')}</p>
+                <p className="mt-1 text-xs text-slate-600">
+                  {t('Al Tajamouat Industrial Park (HQ & Warehouse)', 'مجمع التجمعات الصناعية (المقر والمخازن)')}
+                </p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <h4 className="font-extrabold text-teal-900">{t('6th of October', 'السادس من أكتوبر')}</h4>
@@ -257,7 +295,7 @@ export const AboutClient: React.FC = () => {
             </div>
           </Reveal>
 
-          <Reveal delay={0.12} x={24} y={0} className="lg:col-span-6">
+          <Reveal delay={0.12} x={24} y={0} className="space-y-5 lg:col-span-6">
             <div className="rounded-3xl border border-teal-100 bg-teal-50 p-7 shadow-sm sm:p-9">
               <div className="mb-4 flex items-center gap-3">
                 <Globe2 className="h-6 w-6 text-teal-700" aria-hidden="true" />
@@ -289,13 +327,65 @@ export const AboutClient: React.FC = () => {
                   <dd className="mt-0.5 font-bold text-teal-700">{SITE_CONFIG.contact.salesEmail}</dd>
                 </div>
               </dl>
+              <div className="mt-5 flex items-center gap-2.5 border-t border-teal-200/70 pt-4">
+                <a
+                  href={SITE_CONFIG.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('DELTACHEM on LinkedIn', 'دلتا كيم على لينكدإن')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-700 transition hover:bg-teal-600 hover:text-white"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                </a>
+                <a
+                  href={SITE_CONFIG.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t('DELTACHEM on Facebook', 'دلتا كيم على فيسبوك')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-teal-200 bg-white text-teal-700 transition hover:bg-teal-600 hover:text-white"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+              <div className="mb-4 flex items-center gap-3">
+                <Warehouse className="h-6 w-6 text-teal-700" aria-hidden="true" />
+                <h3 className="text-lg font-extrabold text-slate-900">
+                  {t('Headquarters & Warehouse', 'المقر الرئيسي والمخازن — العاشر من رمضان')}
+                </h3>
+              </div>
+              <dl className="space-y-4 text-sm">
+                <div>
+                  <dt className="font-bold text-slate-500">{t('Address', 'العنوان')}</dt>
+                  <dd className="mt-0.5 font-bold text-slate-900">
+                    {t(
+                      SITE_CONFIG.contact.headquartersWarehouse.address,
+                      SITE_CONFIG.contact.headquartersWarehouse.address_ar
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-slate-500">{t('Phone', 'الهاتف')}</dt>
+                  <dd className="mt-0.5 font-mono font-bold text-slate-900">
+                    {SITE_CONFIG.contact.headquartersWarehouse.landlines
+                      .map((l) => l.display)
+                      .join(' / ')}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </Reveal>
         </div>
       </SectionShell>
 
       {/* 6. CTA */}
-      <SectionShell label="Partner" tone="forest" image="/images/bg-cairo-dusk.jpg">
+      <SectionShell label="Partner" tone="forest" image="/images/deltachem-harvest-facade.jpg">
         <Reveal className="mx-auto max-w-3xl space-y-6 py-4 text-center">
           <SectionHeader
             onDark

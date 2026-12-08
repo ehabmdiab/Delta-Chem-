@@ -18,24 +18,26 @@ interface SectorCardData {
   descAr: string;
   standards: string;
   Icon: React.ComponentType<{ className?: string }>;
+  groups: string[];
   samples: { name: string; standard: string; packing: string }[];
 }
 
-const SECTORS: SectorCardData[] = [
+export const PRE_DESIGN_SECTORS: SectorCardData[] = [
   {
     id: 'human',
     titleEn: 'Human Pharmaceutical Raw Materials',
-    titleAr: 'الخامات البشرية',
+    titleAr: 'الخامات البشرية والسواغات الدوائية',
     slug: 'human-raw-materials',
-    descEn: 'Antibiotics, analgesics, anthelmintics, and pharmacopoeial excipients for human formulations.',
-    descAr: 'مضادات حيوية ومسكنات ومضادات ديدان وسواغات دوائية معتمدة لتصنيع الأدوية البشرية.',
-    standards: 'USP • BP • EP',
+    descEn: 'Pharmaceutical excipients across 10 function groups alongside core human APIs.',
+    descAr: 'سواغات دوائية عبر ١٠ مجموعات وظيفية إلى جانب المواد الفعالة البشرية المعتمدة.',
+    standards: 'USP • BP • EP • JP',
     Icon: Pill,
+    groups: ['Fillers & diluents', 'Binders', 'Disintegrants', 'Coating & capsules', 'Liquid & semi-solid bases'],
     samples: [
-      { name: 'Amoxicillin Trihydrate', standard: 'USP / BP / EP', packing: '25KG/DRUM' },
-      { name: 'Paracetamol', standard: 'BP2010', packing: '25KG/DRUM' },
-      { name: 'Azithromycin Dihydrate', standard: 'USP35/32/26', packing: '25KG/DRUM' },
-      { name: 'MCC PH 101 / PH 200', standard: 'BP/USP/FCC/EP', packing: '25KG/DRUM or BAG' },
+      { name: 'Amoxicillin Trihydrate', standard: 'USP / BP / EP', packing: 'On request' },
+      { name: 'Paracetamol', standard: 'BP / USP / EP', packing: 'On request' },
+      { name: 'Azithromycin Dihydrate', standard: 'USP / BP / EP', packing: 'On request' },
+      { name: 'MCC PH 101 / 102 / 112 / 200', standard: 'USP / EP / JP', packing: 'On request' },
     ],
   },
   {
@@ -43,15 +45,16 @@ const SECTORS: SectorCardData[] = [
     titleEn: 'Veterinary Raw Materials',
     titleAr: 'الخامات البيطرية',
     slug: 'veterinary-raw-materials',
-    descEn: 'Veterinary antibiotics, quinolones, sulphonamides, anthelmintics, and feed-grade vitamins.',
-    descAr: 'مضادات حيوية بيطرية وكينولون وسلفوناميدات وفيتامينات أعلاف لقطاع الصحة الحيوانية.',
-    standards: 'BPV • CPV • EP',
+    descEn: '44 veterinary API lines across 13 therapeutic classes for livestock, poultry, and aquaculture.',
+    descAr: '٤٤ خط خامات بيطرية مصنفة ضمن ١٣ مجموعة علاجية للدواجن والثروة الحيوانية.',
+    standards: 'CVP • BPvet • USP • EP',
     Icon: ShieldCheck,
+    groups: ['Macrolides', 'Fluoroquinolones', 'Tetracyclines', 'Anticoccidials', 'Antiparasitics'],
     samples: [
-      { name: 'Tylosin Tartrate', standard: 'BPV2010', packing: '15KG/CTN or 20KG/DRUM' },
-      { name: 'Enrofloxacin Base', standard: 'CPV2010/USP34', packing: '25KG/DRUM' },
-      { name: 'Florfenicol', standard: 'CPV2010', packing: '25KG/DRUM' },
-      { name: 'Oxytetracycline Base / HCL', standard: 'BP/USP/EP', packing: '25KG/DRUM' },
+      { name: 'Tylosin Tartrate', standard: 'CVP / BPvet', packing: 'On request' },
+      { name: 'Enrofloxacin (base, HCl)', standard: 'CVP / USP', packing: 'On request' },
+      { name: 'Florfenicol', standard: 'CVP / USP', packing: 'On request' },
+      { name: 'Oxytetracycline (base, HCl, dihydrate)', standard: 'CVP / BP / EP', packing: 'On request' },
     ],
   },
   {
@@ -59,15 +62,16 @@ const SECTORS: SectorCardData[] = [
     titleEn: 'Cosmetics Raw Materials',
     titleAr: 'خامات مستحضرات التجميل',
     slug: 'cosmetics-raw-materials',
-    descEn: 'Carbomers, UV blocking agents, surfactants, lanolin, emollients, and cosmetic preservatives.',
-    descAr: 'كاربومير وفلاتر أشعة الشمس ومستحلبات ولانولين ومرطبات ومواد حافظة تجميلية.',
-    standards: 'USP • BP • EP',
+    descEn: '36 cosmeceutical ingredient lines across 8 function groups: hero actives, UV filters, and bases.',
+    descAr: '٣٦ خط خامات تجميلية ضمن ٨ مجموعات وظيفية تشمل المكونات الفعالة وفلاتر الشمس والقواعد.',
+    standards: 'USP • Cosmetic',
     Icon: Sparkles,
+    groups: ['Hero actives', 'Brightening', 'Anti-aging', 'UV filters', 'Base & functional'],
     samples: [
-      { name: 'Carbomer 940 / 934', standard: 'USP/BP/EP', packing: '25KG/DRUM or BAG' },
-      { name: 'Octyl Methoxycinnamate', standard: 'IP/BP/USP', packing: 'Standard Pack' },
-      { name: 'Dexpanthenol (Vitamin B5)', standard: 'USP34', packing: '15KG/PLASTIC DRUM' },
-      { name: 'PEG 200–6000 / Tween 80', standard: 'IP/BP/USP', packing: '230/215 KG/DRUM' },
+      { name: 'Carbomer 940 / 934 / 980', standard: 'USP / Cosmetic', packing: 'On request' },
+      { name: 'Octyl Methoxycinnamate', standard: 'USP / Cosmetic', packing: 'On request' },
+      { name: 'Dexpanthenol (Vitamin B5)', standard: 'USP / Cosmetic', packing: 'On request' },
+      { name: 'PEG 200–6000 / Polysorbates', standard: 'USP / Cosmetic', packing: 'On request' },
     ],
   },
   {
@@ -75,18 +79,21 @@ const SECTORS: SectorCardData[] = [
     titleEn: 'Nutraceutical Raw Materials',
     titleAr: 'خامات المكملات الغذائية',
     slug: 'nutraceutical-raw-materials',
-    descEn: 'Vitamins, gluconates, nutritional minerals, and food-grade sweeteners for supplements.',
-    descAr: 'فيتامينات وجلوكونات ومعادن غذائية ومحليات معتمدة لصناعة المكملات الغذائية.',
-    standards: 'USP • FCC • EP',
+    descEn: '38 nutraceutical lines across 8 categories: vitamins, minerals, collagen, botanicals, and probiotics.',
+    descAr: '٣٨ خط خامات للمكملات الغذائية عبر ٨ فئات تشمل الفيتامينات والمعادن والكولاجين والخلاصات.',
+    standards: 'BP • USP • EP • FCC',
     Icon: HeartPulse,
+    groups: ['Vitamins', 'Minerals', 'Amino acids & proteins', 'Botanicals', 'Specialty actives'],
     samples: [
-      { name: 'Ascorbic Acid (Vitamin C)', standard: 'BP/USP/EP/FCC', packing: '25KG/CARTON' },
-      { name: 'Vitamin D3 (100k–40M IU)', standard: 'Food/Pharma', packing: '25KG/CTN or DRUM' },
-      { name: 'Ferrous / Calcium Gluconate', standard: 'BP/USP/FCC/EP', packing: '25KG/DRUM or BAG' },
-      { name: 'Sucralose / Acesulfame K', standard: 'BP/USP/FCC/EP', packing: '25KG/DRUM or BAG' },
+      { name: 'Ascorbic Acid (Vitamin C)', standard: 'BP / USP / FCC', packing: 'On request' },
+      { name: 'Vitamin D3 (100k–40M IU/g)', standard: 'Food / Pharma', packing: 'On request' },
+      { name: 'Ferrous / Calcium Gluconate', standard: 'USP / EP / FCC', packing: 'On request' },
+      { name: 'Sucralose / Acesulfame K', standard: 'FCC / USP', packing: 'On request' },
     ],
   },
 ];
+
+const SECTORS = PRE_DESIGN_SECTORS;
 
 export const ArshineProductCarousel: React.FC = () => {
   const { t } = useLanguage();
@@ -147,11 +154,23 @@ export const ArshineProductCarousel: React.FC = () => {
                     >
                       <span className="block truncate font-bold text-white">{item.name}</span>
                       <span className="mt-0.5 block truncate font-mono text-[11px] text-teal-300">
-                        {item.standard} · {item.packing}
+                        {item.standard} · {item.packing === 'On request' ? t('On request', 'عند الطلب') : item.packing}
                       </span>
                     </li>
                   ))}
                 </ul>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                  {sector.groups.map((grp) => (
+                    <Link
+                      key={grp}
+                      href={`/divisions/${sector.slug}?group=${encodeURIComponent(grp)}`}
+                      className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-200 transition hover:border-teal-300 hover:bg-teal-400/20 hover:text-white"
+                    >
+                      {grp}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               <div className="flex items-center justify-between gap-3 border-t border-white/15 pt-4">

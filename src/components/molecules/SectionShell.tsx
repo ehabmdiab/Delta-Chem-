@@ -1,5 +1,9 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { useReducedMotion } from 'motion/react';
+import { withBasePath } from '@/lib/paths';
 
 export type SectionTone = 'light' | 'tint' | 'dark' | 'forest' | 'navy';
 
@@ -10,6 +14,12 @@ interface SectionShellProps {
   tone?: SectionTone;
   /** Optional full-bleed photo background (path under /public) */
   image?: string;
+  /** Optional full-bleed muted looping background video (path under /public) */
+  video?: string;
+  /** Optional poster image override for background video (defaults to `image`) */
+  videoPoster?: string;
+  /** Set true on above-the-fold hero sections so video metadata/poster loads eagerly */
+  eagerVideo?: boolean;
   className?: string;
   innerClassName?: string;
   children: React.ReactNode;
@@ -32,18 +42,67 @@ const TONE_OVERLAY: Record<SectionTone, string> = {
 };
 
 /**
- * Clean, airy section wrapper with generous whitespace.
+ * Clean, airy section wrapper with generous whitespace and optional
+ * muted autoplay background video or real image backdrop.
  */
 export const SectionShell: React.FC<SectionShellProps> = ({
   id,
   label,
   tone = 'light',
   image,
+  video,
+  videoPoster,
+  eagerVideo = false,
   className = '',
   innerClassName = '',
   children,
 }) => {
   const isDarkTone = tone === 'dark' || tone === 'forest' || tone === 'navy';
+  const reduceMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const fallbackImage = image ?? videoPoster;
+  const posterSrc = videoPoster ?? image;
+  const shouldPlayVideo = Boolean(video && !reduceMotion);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || !shouldPlayVideo) return;
+
+    if (!eagerVideo) {
+      el.setAttribute('loading', 'lazy');
+    }
+
+    if (eagerVideo || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            try {
+              const playPromise = el.play?.();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {});
+              }
+            } catch {
+              // Ignore autoplay rejections in restricted environments
+            }
+          } else {
+            try {
+              el.pause?.();
+            } catch {
+              // Ignore pause errors in non-media test environments
+            }
+          }
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [shouldPlayVideo, eagerVideo, video]);
 
   return (
     <section
@@ -52,9 +111,30 @@ export const SectionShell: React.FC<SectionShellProps> = ({
       data-snap-label={label}
       className={`relative isolate overflow-hidden ${TONE_BASE[tone]} ${className}`}
     >
-      {image && (
-        <div className="absolute inset-0 -z-10">
-          <Image src={image} alt="" fill sizes="100vw" className="object-cover" />
+      {(shouldPlayVideo || fallbackImage) && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          {shouldPlayVideo && video ? (
+            <video
+              key={video}
+              ref={videoRef}
+              autoPlay
+              loop
+              muted
+              playsInline
+              disablePictureInPicture
+              width={1280}
+              height={720}
+              preload={eagerVideo ? 'metadata' : 'none'}
+              poster={posterSrc ? withBasePath(posterSrc) : undefined}
+              className="h-full w-full object-cover"
+            >
+              <source src={withBasePath(video)} type="video/mp4" />
+            </video>
+          ) : (
+            fallbackImage && (
+              <Image src={fallbackImage} alt="" fill sizes="100vw" className="object-cover" />
+            )
+          )}
           <div className={`absolute inset-0 ${TONE_OVERLAY[tone]}`} />
         </div>
       )}
