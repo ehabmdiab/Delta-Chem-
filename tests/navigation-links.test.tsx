@@ -68,6 +68,9 @@ describe('Navbar and Footer navigation links', () => {
     const desktopSupplyChainLink = screen.getByRole('link', { name: 'Supply Chain' });
     expect(desktopSupplyChainLink.getAttribute('href')).toBe('/supply-chain');
 
+    const navbarWhatsapp = screen.getByRole('link', { name: '010 02998498' });
+    expect(navbarWhatsapp.getAttribute('href')).toBe('https://wa.me/201002998498');
+
     const toggleButton = screen.getByRole('button', { name: 'Toggle mobile menu' });
     fireEvent.click(toggleButton);
 
@@ -92,6 +95,28 @@ describe('Navbar and Footer navigation links', () => {
 
     const rfqLink = screen.getByRole('link', { name: 'Request a Quote' });
     expect(rfqLink.getAttribute('href')).toBe('/request-a-quote');
+
+    const careersLink = screen.getByRole('link', { name: 'Work with Us' });
+    expect(careersLink.getAttribute('href')).toBe('/careers');
+
+    expect(screen.getByRole('link', { name: 'sales@deltachem.com.eg' }).getAttribute('href')).toBe(
+      'mailto:sales@deltachem.com.eg'
+    );
+    expect(
+      screen.getByRole('link', { name: 'purchase@deltachem.com.eg' }).getAttribute('href')
+    ).toBe('mailto:purchase@deltachem.com.eg');
+    expect(screen.getByRole('link', { name: 'hamid@deltachem.com.eg' }).getAttribute('href')).toBe(
+      'mailto:hamid@deltachem.com.eg'
+    );
+    expect(
+      screen.getByRole('link', { name: 'info@harvestpharma-eg.com' }).getAttribute('href')
+    ).toBe('mailto:info@harvestpharma-eg.com');
+    expect(screen.getByRole('link', { name: 'Hr@deltachem.com.eg' }).getAttribute('href')).toBe(
+      'mailto:Hr@deltachem.com.eg'
+    );
+    expect(
+      screen.getByRole('link', { name: /010 02998498/i }).getAttribute('href')
+    ).toBe('https://wa.me/201002998498');
 
     expect(
       screen.getByText(/64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt/i)

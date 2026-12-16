@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { motion, useReducedMotion } from 'motion/react';
 import { rfqFormSchema, RfqFormValues } from '@/lib/validation/rfq';
+import { submitRfqAction } from '@/app/actions/contact';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 import { Textarea } from '@/components/atoms/Textarea';
@@ -125,18 +126,12 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, prefilledPr
     setIsSubmitting(true);
     setErrorMessage(null);
     try {
-      const res = await fetch('/api/rfq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-
-      const result = (await res.json()) as { reference_number?: string; error?: string };
-      if (!res.ok) {
-        throw new Error(result.error || 'Failed to submit inquiry.');
+      const result = await submitRfqAction(data);
+      if (!result.success) {
+        throw new Error(result.error);
       }
 
-      setSuccessReference(result.reference_number ?? 'RFQ-RECEIVED');
+      setSuccessReference(result.referenceNumber);
       reset();
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Submission failed. Please try again.';

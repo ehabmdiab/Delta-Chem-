@@ -52,10 +52,13 @@ export const FloatingQuickBar: React.FC = () => {
 
             {/* Direct WhatsApp Button */}
             <a
-              href={siteConfig.socials.whatsappPrimary}
+              href={siteConfig.contact.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
-              title={t('WhatsApp Sales (01003875503)', 'واتساب المبيعات (01003875503)')}
+              title={t(
+                `WhatsApp (${siteConfig.contact.whatsapp.display})`,
+                `واتساب (${siteConfig.contact.whatsapp.display})`
+              )}
               className="flex cursor-pointer items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-600 p-3 text-white shadow-xl transition-transform hover:scale-[1.05] hover:bg-emerald-500 active:scale-95"
             >
               <MessageCircle className="h-4 w-4" />

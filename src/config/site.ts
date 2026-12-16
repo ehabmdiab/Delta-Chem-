@@ -22,11 +22,43 @@ export const siteConfig = {
       { display: '0226988217', tel: '+20226988217' },
     ],
     mobiles: [
-      { display: '01003875503', tel: '+201003875503', whatsapp: 'https://wa.me/201003875503' },
-      { display: '01210110609', tel: '+201210110609', whatsapp: 'https://wa.me/201210110609' },
+      { display: '01003875503', tel: '+201003875503' },
+      { display: '01210110609', tel: '+201210110609' },
     ],
+    whatsapp: {
+      display: '010 02998498',
+      tel: '+201002998498',
+      url: 'https://wa.me/201002998498',
+    },
     email: 'sales@deltachem.com.eg',
     salesEmail: 'sales@deltachem.com.eg',
+    procurementEmails: [
+      'purchase@deltachem.com.eg',
+      'hamid@deltachem.com.eg',
+      'info@harvestpharma-eg.com',
+    ] as const,
+    hrEmail: 'Hr@deltachem.com.eg',
+    departments: {
+      sales: {
+        label: 'Local Distribution & Sales',
+        label_ar: 'المبيعات والتوزيع المحلي',
+        emails: ['sales@deltachem.com.eg'],
+      },
+      procurement: {
+        label: 'International Suppliers & Procurement',
+        label_ar: 'الموردون الدوليون والمشتريات',
+        emails: [
+          'purchase@deltachem.com.eg',
+          'hamid@deltachem.com.eg',
+          'info@harvestpharma-eg.com',
+        ],
+      },
+      hr: {
+        label: 'Human Resources & Careers',
+        label_ar: 'الموارد البشرية والتوظيف',
+        emails: ['Hr@deltachem.com.eg'],
+      },
+    },
     hours: 'Sunday - Thursday: 9:00 AM - 5:00 PM (Cairo Time)',
     hours_ar: 'الأحد - الخميس: ٩:٠٠ ص - ٥:٠٠ م (توقيت القاهرة)',
     workingHours: 'Sunday - Thursday: 9:00 AM - 5:00 PM (Cairo Time)',
@@ -94,8 +126,8 @@ export const siteConfig = {
     facebook: 'https://www.facebook.com/people/Deltachem/61592757665093/',
     harvestLinkedin: 'https://www.linkedin.com/company/harvest-pharma/',
     harvestFacebook: 'https://www.facebook.com/people/Harvest-pharma/61592903998227/',
-    whatsappPrimary: 'https://wa.me/201003875503',
-    whatsappSecondary: 'https://wa.me/201210110609',
+    whatsappPrimary: 'https://wa.me/201002998498',
+    whatsappSecondary: 'https://wa.me/201002998498',
   },
   nav: [
     {

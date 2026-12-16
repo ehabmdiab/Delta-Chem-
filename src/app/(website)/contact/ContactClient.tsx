@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import {
   Send,
@@ -10,25 +12,33 @@ import {
   Mail,
   Phone,
   User,
+  Briefcase,
 } from 'lucide-react';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 import { Textarea } from '@/components/atoms/Textarea';
 import { Select } from '@/components/atoms/Select';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { submitContactInquiryAction } from '@/app/actions/contact';
+import type { InquiryType } from '@/lib/validation/contact';
 
 interface ContactFormData {
   company_name: string;
   contact_person: string;
   email: string;
   phone: string;
-  inquiry_type: string;
+  inquiry_type: InquiryType;
   message: string;
-  honeypot?: string;
+  website_url_hp?: string;
 }
 
 export const ContactClient: React.FC = () => {
   const { t } = useLanguage();
+  const searchParams = useSearchParams();
+  const requestedType = searchParams?.get('type') ?? null;
+  const defaultScope: InquiryType =
+    requestedType === 'principal_agency' ? 'principal_agency' : 'product_quote';
+  const [selectedScope, setSelectedScope] = useState<InquiryType>(defaultScope);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successResponse, setSuccessResponse] = useState<{
     referenceNumber: string;
@@ -43,7 +53,7 @@ export const ContactClient: React.FC = () => {
     formState: { errors },
   } = useForm<ContactFormData>({
     defaultValues: {
-      inquiry_type: 'product_quote',
+      inquiry_type: defaultScope,
     },
   });
 
@@ -52,41 +62,34 @@ export const ContactClient: React.FC = () => {
     setErrorMessage(null);
 
     try {
-      const payload = {
+      const result = await submitContactInquiryAction({
         company_name: data.company_name,
         contact_person: data.contact_person,
         email: data.email,
         phone: data.phone,
-        product_name: `[Inquiry: ${data.inquiry_type}] General Inquiry / Consultation`,
-        required_quantity: 'N/A',
-        application: data.inquiry_type,
-        notes: data.message,
-        bot_check: data.honeypot || '',
-      };
-
-      const res = await fetch('/api/rfq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        inquiry_type: data.inquiry_type,
+        message: data.message,
+        website_url_hp: data.website_url_hp || '',
       });
 
-      const result = (await res.json()) as { success: boolean; reference_number?: string; error?: string };
-
-      if (!res.ok || !result.success) {
-        throw new Error(
-          result.error ||
-            t('Failed to submit contact message.', 'فشل إرسال رسالة الاستفسار. يرجى المحاولة لاحقاً.')
-        );
+      if (!result.success) {
+        throw new Error(result.error);
       }
 
       setSuccessResponse({
-        referenceNumber: result.reference_number || 'INQ-ACKNOWLEDGED',
-        message: t(
-          'Your inquiry has been logged and assigned to technical sales.',
-          'تم تسجيل استفساركم بنجاح وإحالته إلى قسم المبيعات الفنية للمتابعة الفورية.'
-        ),
+        referenceNumber: result.referenceNumber,
+        message:
+          result.department === 'procurement'
+            ? t(
+                'Your inquiry has been dispatched to International Suppliers & Procurement.',
+                'تم إرسال استفساركم بنجاح إلى قسم الموردين الدوليين والمشتريات.'
+              )
+            : t(
+                'Your inquiry has been dispatched to Local Distribution & Sales.',
+                'تم إرسال استفساركم بنجاح إلى قسم المبيعات والتوزيع المحلي.'
+              ),
       });
-      reset();
+      reset({ inquiry_type: data.inquiry_type });
     } catch (err) {
       setErrorMessage(
         err instanceof Error
@@ -149,7 +152,8 @@ export const ContactClient: React.FC = () => {
             className="hidden"
             tabIndex={-1}
             autoComplete="off"
-            {...register('honeypot')}
+            aria-hidden="true"
+            {...register('website_url_hp')}
           />
 
           {errorMessage && (
@@ -229,13 +233,17 @@ export const ContactClient: React.FC = () => {
               {t('Inquiry Scope *', 'نطاق وطبيعة الاستفسار *')}
             </label>
             <Select
-              {...register('inquiry_type')}
+              {...register('inquiry_type', {
+                onChange: (e: React.ChangeEvent<HTMLSelectElement>) => {
+                  setSelectedScope(e.target.value as InquiryType);
+                },
+              })}
               options={[
                 {
                   value: 'product_quote',
                   label: t(
-                    'Commercial Quotation / Pricing Inquiry',
-                    'طلب تسعير تجاري / استفسار عن الأسعار'
+                    'Local Distribution, Sales & Commercial Quotation',
+                    'المبيعات والتوزيع المحلي / طلب تسعير'
                   ),
                 },
                 {
@@ -255,8 +263,8 @@ export const ContactClient: React.FC = () => {
                 {
                   value: 'principal_agency',
                   label: t(
-                    'International Principal Agency Representation',
-                    'تمثيل وكالة تجارية لشركة عالمية'
+                    'Foreign / International Suppliers & Procurement',
+                    'الموردون الأجانب والدوليون والمشتريات'
                   ),
                 },
                 {
@@ -265,6 +273,17 @@ export const ContactClient: React.FC = () => {
                 },
               ]}
             />
+            <p className="mt-2 rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs font-medium text-teal-900">
+              {selectedScope === 'principal_agency'
+                ? t(
+                    'Routed to Foreign Suppliers & Procurement: purchase@deltachem.com.eg, hamid@deltachem.com.eg, info@harvestpharma-eg.com',
+                    'يُوجّه هذا الطلب إلى الموردين الأجانب والمشتريات: purchase@deltachem.com.eg، hamid@deltachem.com.eg، info@harvestpharma-eg.com'
+                  )
+                : t(
+                    'Routed to Local Distribution & Sales: sales@deltachem.com.eg',
+                    'يُوجّه هذا الطلب إلى المبيعات والتوزيع المحلي: sales@deltachem.com.eg'
+                  )}
+            </p>
           </div>
 
           <div>
@@ -306,6 +325,16 @@ export const ContactClient: React.FC = () => {
               'تُعامل جميع البيانات التجارية المستلمة بسرية تامة وأخلاقيات عمل مؤسسية صارمة.'
             )}
           </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs text-teal-900">
+            <span className="flex items-center gap-2 font-semibold">
+              <Briefcase className="h-4 w-4 shrink-0 text-teal-700" />
+              {t('Looking to join DELTACHEM? Apply with your PDF CV.', 'هل ترغب في العمل معنا؟ قدّم سيرتك الذاتية الآن.')}
+            </span>
+            <Link href="/careers" className="font-bold text-teal-700 hover:underline">
+              {t('Work with Us →', 'صفحة التوظيف ←')}
+            </Link>
+          </div>
         </form>
       )}
     </div>

@@ -1,7 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   MapPin,
   Phone,
@@ -11,6 +12,7 @@ import {
   MessageCircle,
   Smartphone,
   Warehouse,
+  Briefcase,
 } from 'lucide-react';
 import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
@@ -98,64 +100,120 @@ export const ContactPageClient: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Mobiles & WhatsApp */}
+                {/* Mobiles (Call) & Dedicated WhatsApp */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
                     <MessageCircle className="h-4 w-4" />
                   </div>
                   <div className="w-full space-y-2.5">
                     <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                      {t('Mobile & WhatsApp', 'الموبايل والتواصل عبر واتساب')}
+                      {t('Direct Calls & WhatsApp', 'الموبايل وواتساب')}
                     </span>
-                    {SITE_CONFIG.contact.mobiles.map((mob) => (
-                      <div
-                        key={mob.display}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-white p-2.5 shadow-2xs"
-                      >
-                        <a
-                          href={`tel:${mob.tel}`}
-                          className="inline-flex items-center gap-1.5 font-mono text-sm font-extrabold text-slate-900 hover:text-teal-700"
-                        >
-                          <Smartphone className="h-4 w-4 text-teal-600" />
-                          <span>{mob.display}</span>
-                        </a>
-                        <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-white p-2.5 shadow-2xs">
+                      <div className="flex flex-wrap items-center gap-3">
+                        {SITE_CONFIG.contact.mobiles.map((mob) => (
                           <a
+                            key={mob.display}
                             href={`tel:${mob.tel}`}
-                            className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
+                            className="inline-flex items-center gap-1.5 font-mono text-sm font-extrabold text-slate-900 hover:text-teal-700"
                           >
-                            {t('Call', 'اتصال')}
+                            <Smartphone className="h-4 w-4 text-teal-600" />
+                            <span>{mob.display}</span>
                           </a>
-                          <a
-                            href={mob.whatsapp}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-emerald-500"
-                          >
-                            <MessageCircle className="h-3.5 w-3.5" />
-                            <span>{t('WhatsApp', 'واتساب')}</span>
-                          </a>
-                        </div>
+                        ))}
                       </div>
-                    ))}
+                      <span className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600">
+                        {t('Phone Call', 'اتصال هاتفي')}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5 shadow-2xs">
+                      <a
+                        href={SITE_CONFIG.contact.whatsapp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-sm font-extrabold text-emerald-950 hover:text-emerald-700"
+                      >
+                        <MessageCircle className="h-4 w-4 text-emerald-600" />
+                        <span>{SITE_CONFIG.contact.whatsapp.display}</span>
+                      </a>
+                      <a
+                        href={SITE_CONFIG.contact.whatsapp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-emerald-500"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        <span>{t('WhatsApp', 'واتساب')}</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
-                {/* Email */}
+                {/* Department Emails */}
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
                     <Mail className="h-4 w-4" />
                   </div>
-                  <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                      {t('Sales & Quotations Email', 'البريد الإلكتروني للمبيعات')}
-                    </span>
-                    <a
-                      href={`mailto:${SITE_CONFIG.contact.salesEmail}`}
-                      className="font-extrabold text-teal-700 hover:underline"
-                    >
-                      {SITE_CONFIG.contact.salesEmail}
-                    </a>
+                  <div className="w-full space-y-3">
+                    <div>
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 rtl:normal-case">
+                        {t(
+                          SITE_CONFIG.contact.departments.sales.label,
+                          SITE_CONFIG.contact.departments.sales.label_ar
+                        )}
+                      </span>
+                      <a
+                        href={`mailto:${SITE_CONFIG.contact.salesEmail}`}
+                        className="font-mono text-xs font-extrabold text-teal-700 hover:underline sm:text-sm"
+                      >
+                        {SITE_CONFIG.contact.salesEmail}
+                      </a>
+                    </div>
+
+                    <div className="border-t border-teal-200/70 pt-2.5">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 rtl:normal-case">
+                        {t(
+                          SITE_CONFIG.contact.departments.procurement.label,
+                          SITE_CONFIG.contact.departments.procurement.label_ar
+                        )}
+                      </span>
+                      <div className="mt-0.5 space-y-1">
+                        {SITE_CONFIG.contact.procurementEmails.map((email) => (
+                          <a
+                            key={email}
+                            href={`mailto:${email}`}
+                            className="block font-mono text-xs font-extrabold text-teal-700 hover:underline sm:text-sm"
+                          >
+                            {email}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="border-t border-teal-200/70 pt-2.5">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 rtl:normal-case">
+                        {t(
+                          SITE_CONFIG.contact.departments.hr.label,
+                          SITE_CONFIG.contact.departments.hr.label_ar
+                        )}
+                      </span>
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                        <a
+                          href={`mailto:${SITE_CONFIG.contact.hrEmail}`}
+                          className="font-mono text-xs font-extrabold text-teal-700 hover:underline sm:text-sm"
+                        >
+                          {SITE_CONFIG.contact.hrEmail}
+                        </a>
+                        <Link
+                          href="/careers"
+                          className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-teal-600"
+                        >
+                          <Briefcase className="h-3.5 w-3.5" />
+                          <span>{t('Work with Us', 'قدّم لوظيفة')}</span>
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
@@ -331,7 +389,15 @@ export const ContactPageClient: React.FC = () => {
 
           {/* Right Column: Contact Form */}
           <Reveal delay={0.12} x={24} y={0} className="lg:col-span-7">
-            <ContactClient />
+            <Suspense
+              fallback={
+                <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center text-slate-500 shadow-sm">
+                  {t('Loading Inquiry Form...', 'جاري تحميل نموذج التواصل...')}
+                </div>
+              }
+            >
+              <ContactClient />
+            </Suspense>
           </Reveal>
         </div>
       </SectionShell>

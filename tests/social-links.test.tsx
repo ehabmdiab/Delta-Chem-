@@ -13,6 +13,7 @@ import { SupplyChainClient } from '@/app/(website)/supply-chain/SupplyChainClien
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
 }));
 
 vi.mock('next/image', () => ({

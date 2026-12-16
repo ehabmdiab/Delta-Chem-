@@ -19,8 +19,22 @@ describe('Bilingual Localization & Official Contact Coverage', () => {
       '01003875503',
       '01210110609',
     ]);
-    expect(SITE_CONFIG.contact.mobiles[0].whatsapp).toBe('https://wa.me/201003875503');
-    expect(SITE_CONFIG.contact.mobiles[1].whatsapp).toBe('https://wa.me/201210110609');
+    expect(SITE_CONFIG.contact.mobiles.map((m) => m.tel)).toEqual([
+      '+201003875503',
+      '+201210110609',
+    ]);
+    expect(SITE_CONFIG.contact.whatsapp).toEqual({
+      display: '010 02998498',
+      tel: '+201002998498',
+      url: 'https://wa.me/201002998498',
+    });
+    expect(SITE_CONFIG.contact.salesEmail).toBe('sales@deltachem.com.eg');
+    expect(SITE_CONFIG.contact.procurementEmails).toEqual([
+      'purchase@deltachem.com.eg',
+      'hamid@deltachem.com.eg',
+      'info@harvestpharma-eg.com',
+    ]);
+    expect(SITE_CONFIG.contact.hrEmail).toBe('Hr@deltachem.com.eg');
     expect(SITE_CONFIG.contact.mapsEmbedUrl).toContain('64+Abdel+Aziz+Hegazy');
     expect(SITE_CONFIG.contact.mapsDirectUrl).toContain('64+Abdel+Aziz+Hegazy');
     expect(SITE_CONFIG.contact.workingHours_ar).toBeDefined();

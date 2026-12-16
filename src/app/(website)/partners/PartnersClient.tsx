@@ -15,6 +15,7 @@ import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Reveal } from '@/components/molecules/Reveal';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { siteConfig } from '@/config/site';
 import { Supplier } from '@/types';
 
 interface PartnersClientProps {
@@ -208,20 +209,24 @@ export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => 
                 )}
               </p>
               <div className="mt-6 flex flex-col gap-3">
-                <Link href="/contact">
+                <Link href="/contact?type=principal_agency">
                   <Button size="lg" variant="teal" className="w-full font-bold">
-                    {t('Contact Business Development', 'التواصل مع تطوير الأعمال')}
+                    {t('Contact Procurement & Suppliers Team', 'التواصل مع الموردين والمشتريات')}
                   </Button>
                 </Link>
-                <a href="mailto:sales@deltachem.com.eg">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full border-white/40 font-bold text-white hover:bg-white/10"
-                  >
-                    sales@deltachem.com.eg
-                  </Button>
-                </a>
+                <div className="flex flex-wrap gap-2">
+                  {siteConfig.contact.procurementEmails.map((email) => (
+                    <a key={email} href={`mailto:${email}`} className="flex-1 min-w-[200px]">
+                      <Button
+                        size="md"
+                        variant="outline"
+                        className="w-full border-white/40 font-mono text-xs font-bold text-white hover:bg-white/10"
+                      >
+                        {email}
+                      </Button>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>

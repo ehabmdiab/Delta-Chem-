@@ -101,13 +101,13 @@ export const Navbar: React.FC = () => {
             </div>
 
             <a
-              href={siteConfig.socials.whatsappPrimary}
+              href={siteConfig.contact.whatsapp.url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/20 px-2.5 py-0.5 text-emerald-300 transition hover:bg-emerald-600 hover:text-white active:scale-95"
             >
               <MessageCircle className="h-3 w-3" />
-              <span className="font-mono">{siteConfig.contact.mobiles[0].display}</span>
+              <span className="font-mono">{siteConfig.contact.whatsapp.display}</span>
             </a>
 
             <a
@@ -512,13 +512,13 @@ export const Navbar: React.FC = () => {
 
               <div className="flex flex-wrap gap-2 border-t border-slate-200/70 pt-3">
                 <a
-                  href={siteConfig.socials.whatsappPrimary}
+                  href={siteConfig.contact.whatsapp.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white active:scale-[0.98]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>{siteConfig.contact.mobiles[0].display}</span>
+                  <span>{siteConfig.contact.whatsapp.display}</span>
                 </a>
                 <a
                   href={`tel:${siteConfig.contact.phoneClean}`}

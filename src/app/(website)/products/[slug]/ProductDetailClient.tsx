@@ -40,14 +40,14 @@ export const ProductDetailClient: React.FC<{ product: Product }> = ({ product })
         </Button>
 
         <a
-          href={siteConfig.socials.whatsappPrimary}
+          href={siteConfig.contact.whatsapp.url}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
         >
           <MessageCircle className="h-4 w-4" />
           <span>
-            {t('WhatsApp Sales:', 'واتساب المبيعات:')} {siteConfig.contact.mobiles[0].display}
+            {t('WhatsApp:', 'واتساب:')} {siteConfig.contact.whatsapp.display}
           </span>
         </a>
 

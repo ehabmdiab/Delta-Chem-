@@ -23,6 +23,7 @@ import { Input } from '@/components/atoms/Input';
 import { Textarea } from '@/components/atoms/Textarea';
 import { Select } from '@/components/atoms/Select';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { submitRfqAction } from '@/app/actions/contact';
 import { Product } from '@/types';
 
 interface RfqFormData {
@@ -120,32 +121,19 @@ export const RequestQuoteClient: React.FC<RequestQuoteClientProps> = ({ products
         grade_spec: data.grade_spec,
         application: data.application,
         target_delivery_date: data.target_delivery_date,
-        notes: data.notes
+        additional_comments: data.notes
           ? `[Delivery Model: ${data.delivery_model}] ${data.notes}`
           : `[Delivery Model: ${data.delivery_model}]`,
-        bot_check: data.honeypot || '',
+        website_url_hp: data.honeypot || '',
       };
 
-      const res = await fetch('/api/rfq', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const result = (await res.json()) as { success: boolean; reference_number?: string; error?: string };
-
-      if (!res.ok || !result.success) {
-        throw new Error(
-          result.error ||
-            t(
-              'Failed to submit RFQ. Please check form inputs.',
-              'فشل إرسال طلب عرض السعر. يرجى مراجعة البيانات والمدخلات.'
-            )
-        );
+      const result = await submitRfqAction(payload);
+      if (!result.success) {
+        throw new Error(result.error);
       }
 
       setSuccessData({
-        referenceNumber: result.reference_number || 'RFQ-ACKNOWLEDGED',
+        referenceNumber: result.referenceNumber,
         productName: data.product_name,
         companyName: data.company_name,
       });

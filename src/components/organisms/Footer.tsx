@@ -210,6 +210,11 @@ export const Footer: React.FC = () => {
                   {t('Request a Quote', 'طلب تسعير')}
                 </Link>
               </li>
+              <li>
+                <Link href="/careers" className="transition hover:text-teal-400">
+                  {t('Work with Us', 'انضم لفريقنا')}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -282,35 +287,80 @@ export const Footer: React.FC = () => {
                 </div>
               </li>
 
-              {/* Mobiles + Direct Call & WhatsApp */}
+              {/* Mobiles (Call) + Dedicated WhatsApp */}
               <li className="space-y-2">
-                {siteConfig.contact.mobiles.map((mob) => (
-                  <div key={mob.display} className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1.5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  {siteConfig.contact.mobiles.map((mob) => (
                     <a
+                      key={mob.display}
                       href={`tel:${mob.tel}`}
-                      className="inline-flex items-center gap-1.5 font-mono text-slate-200 hover:text-white"
+                      className="inline-flex items-center gap-1.5 font-mono text-slate-200 transition hover:text-teal-400"
                     >
                       <Smartphone className="h-3.5 w-3.5 text-teal-400" />
                       <span>{mob.display}</span>
                     </a>
-                    <a
-                      href={mob.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded bg-emerald-600/20 px-2 py-0.5 text-[11px] font-bold text-emerald-300 transition hover:bg-emerald-600 hover:text-white"
-                    >
-                      <MessageCircle className="h-3 w-3" />
-                      <span>{t('WhatsApp', 'واتساب')}</span>
-                    </a>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <a
+                  href={siteConfig.contact.whatsapp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1.5 transition hover:bg-emerald-600 hover:text-white"
+                >
+                  <span className="inline-flex items-center gap-1.5 font-mono text-emerald-300">
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>{siteConfig.contact.whatsapp.display}</span>
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-300">
+                    {t('WhatsApp', 'واتساب')}
+                  </span>
+                </a>
               </li>
 
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-teal-400" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="transition hover:text-white">
-                  {siteConfig.contact.email}
-                </a>
+              {/* Department Emails */}
+              <li className="space-y-2 border-t border-slate-800/80 pt-3">
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-400 rtl:normal-case">
+                    {t(siteConfig.contact.departments.sales.label, siteConfig.contact.departments.sales.label_ar)}
+                  </span>
+                  <a
+                    href={`mailto:${siteConfig.contact.salesEmail}`}
+                    className="inline-flex items-center gap-1.5 transition hover:text-white"
+                  >
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                    <span>{siteConfig.contact.salesEmail}</span>
+                  </a>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-400 rtl:normal-case">
+                    {t(
+                      siteConfig.contact.departments.procurement.label,
+                      siteConfig.contact.departments.procurement.label_ar
+                    )}
+                  </span>
+                  <div className="space-y-0.5">
+                    {siteConfig.contact.procurementEmails.map((email) => (
+                      <a
+                        key={email}
+                        href={`mailto:${email}`}
+                        className="block transition hover:text-white"
+                      >
+                        {email}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-teal-400 rtl:normal-case">
+                    {t(siteConfig.contact.departments.hr.label, siteConfig.contact.departments.hr.label_ar)}
+                  </span>
+                  <a
+                    href={`mailto:${siteConfig.contact.hrEmail}`}
+                    className="inline-block transition hover:text-white"
+                  >
+                    {siteConfig.contact.hrEmail}
+                  </a>
+                </div>
               </li>
 
               <li className="flex items-start gap-2">

@@ -55,13 +55,24 @@ export async function POST(request: Request) {
 
     // 4. Dispatch Email Notification
     const emailResult = await sendRfqNotification(rfq);
+    if (!emailResult.success) {
+      return NextResponse.json(
+        {
+          success: false,
+          error:
+            emailResult.error ||
+            'Unable to deliver quotation request via email at this time.',
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json(
       {
         success: true,
         reference_number: rfq.reference_number,
         message: 'Your Request for Quotation has been received successfully.',
-        notification_delivered: emailResult.success,
+        notification_delivered: true,
       },
       { status: 201 }
     );

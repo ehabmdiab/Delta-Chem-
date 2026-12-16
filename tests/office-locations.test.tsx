@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ContactPageClient } from '@/app/(website)/contact/ContactPageClient';
 import { metadata as contactMetadata } from '@/app/(website)/contact/page';
 import { AboutClient } from '@/app/(website)/about/AboutClient';
@@ -112,6 +112,15 @@ describe('Office Locations & Maps Coverage', () => {
       name: 'Open in Google Maps — Headquarters & Warehouse — 10th of Ramadan City',
     });
     expect(ramadanDirectLink.getAttribute('href')).toContain('10th+of+Ramadan+City');
+
+    const scopeSelect = screen.getByRole('combobox') as HTMLSelectElement;
+    expect(
+      screen.getByRole('option', { name: 'Foreign / International Suppliers & Procurement' })
+    ).toBeTruthy();
+    fireEvent.change(scopeSelect, { target: { value: 'principal_agency' } });
+    expect(
+      screen.getByText(/Routed to Foreign Suppliers & Procurement:/i).textContent
+    ).toContain('purchase@deltachem.com.eg, hamid@deltachem.com.eg, info@harvestpharma-eg.com');
   });
 
   it('renders both Cairo Head Office and Headquarters & Warehouse on AboutClient', () => {
@@ -132,8 +141,24 @@ describe('Office Locations & Maps Coverage', () => {
     expect(screen.getByText(/055 4334141 \/ 055 4334142/)).toBeTruthy();
   });
 
-  it('dispatches RFQ notification simulation cleanly with updated location footer', async () => {
-    const result = await sendRfqNotification(INITIAL_RFQS[0]);
-    expect(result.success).toBe(true);
+  it('dispatches RFQ notification cleanly via Brevo when configured', async () => {
+    const prevKey = process.env.BREVO_API_KEY;
+    const prevFetch = globalThis.fetch;
+    process.env.BREVO_API_KEY = 'xkeysib-test-key';
+    globalThis.fetch = vi.fn<typeof fetch>().mockImplementation(
+      async () =>
+        new Response(JSON.stringify({ messageId: '<rfq-ok@brevo>' }), {
+          status: 201,
+          headers: { 'content-type': 'application/json' },
+        })
+    );
+    try {
+      const result = await sendRfqNotification(INITIAL_RFQS[0]);
+      expect(result.success).toBe(true);
+    } finally {
+      if (prevKey === undefined) delete process.env.BREVO_API_KEY;
+      else process.env.BREVO_API_KEY = prevKey;
+      globalThis.fetch = prevFetch;
+    }
   });
 });

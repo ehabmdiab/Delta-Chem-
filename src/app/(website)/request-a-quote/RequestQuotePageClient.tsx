@@ -99,24 +99,35 @@ export const RequestQuotePageClient: React.FC<RequestQuotePageClientProps> = ({ 
                 <p className="font-mono text-sm font-bold text-teal-900">
                   {t('Tel:', 'أرضي:')} {siteConfig.contact.phone} / {siteConfig.contact.phoneSecondary}
                 </p>
-                <div className="space-y-2 pt-1">
-                  {siteConfig.contact.mobiles.map((mob) => (
-                    <a
-                      key={mob.display}
-                      href={mob.whatsapp}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between rounded-xl bg-emerald-600 px-3.5 py-2 font-mono text-xs font-bold text-white transition hover:bg-emerald-500"
-                    >
-                      <span className="flex items-center gap-1.5">
-                        <MessageCircle className="h-4 w-4" />
-                        <span>{t('WhatsApp:', 'واتساب:')} {mob.display}</span>
-                      </span>
-                      <span>→</span>
-                    </a>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-teal-900">
+                  {siteConfig.contact.mobiles.map((mob, i) => (
+                    <React.Fragment key={mob.display}>
+                      <a href={`tel:${mob.tel}`} className="hover:underline">
+                        {mob.display}
+                      </a>
+                      {i === 0 && <span className="text-teal-500">/</span>}
+                    </React.Fragment>
                   ))}
                 </div>
-                <p className="text-xs text-teal-800">{siteConfig.contact.salesEmail}</p>
+                <div className="pt-1">
+                  <a
+                    href={siteConfig.contact.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-xl bg-emerald-600 px-3.5 py-2 font-mono text-xs font-bold text-white transition hover:bg-emerald-500"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <MessageCircle className="h-4 w-4" />
+                      <span>{t('WhatsApp:', 'واتساب:')} {siteConfig.contact.whatsapp.display}</span>
+                    </span>
+                    <span>→</span>
+                  </a>
+                </div>
+                <p className="text-xs text-teal-800">
+                  <a href={`mailto:${siteConfig.contact.salesEmail}`} className="font-semibold hover:underline">
+                    {siteConfig.contact.salesEmail}
+                  </a>
+                </p>
               </div>
             </div>
           </div>
