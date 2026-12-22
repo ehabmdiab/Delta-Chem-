@@ -35,8 +35,8 @@ export const siteConfig = {
     procurementEmails: [
       'purchase@deltachem.com.eg',
       'hamid@deltachem.com.eg',
-      'info@harvestpharma-eg.com',
     ] as const,
+    harvestEmail: 'info@harvestpharma-eg.com',
     hrEmail: 'Hr@deltachem.com.eg',
     departments: {
       sales: {
@@ -50,7 +50,6 @@ export const siteConfig = {
         emails: [
           'purchase@deltachem.com.eg',
           'hamid@deltachem.com.eg',
-          'info@harvestpharma-eg.com',
         ],
       },
       hr: {

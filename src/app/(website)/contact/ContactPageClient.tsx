@@ -348,6 +348,13 @@ export const ContactPageClient: React.FC = () => {
                     'مخازن دوائية معتمدة ومضبوطة الحرارة لتخزين الخامات وتوريدها للمصانع.'
                   )}
                 </p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.harvestEmail}`}
+                  className="inline-flex items-center gap-2 text-xs font-bold text-teal-300 hover:text-white"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>{t('Connect with Harvest Pharma', 'تواصل مع هارفست فارما')}: {SITE_CONFIG.contact.harvestEmail}</span>
+                </a>
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                   <a
                     href={SITE_CONFIG.contact.warehouseUrl}

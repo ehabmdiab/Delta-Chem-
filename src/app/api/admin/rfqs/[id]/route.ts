@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/admin/require-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import { dataStore } from '@/lib/data/store';
 import { RFQStatus } from '@/types';
@@ -7,6 +8,7 @@ interface RouteContext {
 }
 
 export async function PATCH(req: NextRequest, { params }: RouteContext) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { id } = await params;
     const body = (await req.json()) as { status: RFQStatus };

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import { rfqFormSchema } from '@/lib/validation/rfq';
-import { dataStore } from '@/lib/data/store';
 import { sendRfqNotification } from '@/lib/email/rfq-notifier';
+import { createInquiryReference } from '@/lib/email/reference';
+import type { RFQ } from '@/types';
 
 export async function POST(request: Request) {
   try {
@@ -38,8 +39,9 @@ export async function POST(request: Request) {
       additional_comments,
     } = parsed.data;
 
-    // 3. Database persistence
-    const rfq = await dataStore.createRFQ({
+    const rfq: RFQ = {
+      id: crypto.randomUUID(),
+      reference_number: createInquiryReference('RFQ'),
       company_name,
       contact_person,
       email,
@@ -51,9 +53,12 @@ export async function POST(request: Request) {
       application: application || null,
       target_delivery_date: target_delivery_date || null,
       additional_comments: additional_comments || null,
-    });
+      status: 'new',
+      notification_status: 'pending',
+      created_at: new Date().toISOString(),
+    };
 
-    // 4. Dispatch Email Notification
+    // Dispatch the validated inquiry directly through the email provider.
     const emailResult = await sendRfqNotification(rfq);
     if (!emailResult.success) {
       return NextResponse.json(

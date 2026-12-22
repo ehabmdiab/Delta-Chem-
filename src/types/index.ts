@@ -21,6 +21,7 @@ export type Supplier = {
   partnership_type: string | null;
   is_published: boolean;
   name_ar: string | null;
+  description_ar?: string | null;
   created_at: string;
 };
 

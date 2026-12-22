@@ -24,10 +24,12 @@ interface SuppliersManagerClientProps {
 
 interface NewSupplierFormData {
   name: string;
+  name_ar?: string;
   country: string;
   partnership_type: string;
   website_url?: string;
   description?: string;
+  description_ar?: string;
 }
 
 export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
@@ -38,6 +40,7 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const {
     register,
@@ -56,10 +59,10 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
     setErrorMessage(null);
 
     try {
-      const res = await fetch('/api/admin/suppliers', {
-        method: 'POST',
+      const res = await fetch(editingId ? `/api/admin/suppliers/${editingId}` : '/api/admin/suppliers', {
+        method: editingId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, country: data.country || null }),
       });
 
       const json = await res.json();
@@ -67,7 +70,10 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
         throw new Error(json.error || 'Failed to create supplier');
       }
 
-      setSuppliers((prev) => [...prev, json.supplier]);
+      setSuppliers((prev) => editingId
+        ? prev.map((item) => item.id === editingId ? json.supplier : item)
+        : [...prev, json.supplier]);
+      setEditingId(null);
       reset();
       setShowAddForm(false);
     } catch (err) {
@@ -75,6 +81,13 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleEdit = (s: Supplier) => {
+    setEditingId(s.id);
+    reset({ name: s.name, name_ar: s.name_ar ?? '', country: s.country ?? '', partnership_type: s.partnership_type ?? '', website_url: s.website_url ?? '', description: s.description ?? '', description_ar: s.description_ar ?? '' });
+    setShowAddForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleTogglePublish = async (supplier: Supplier) => {
@@ -119,7 +132,7 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
           Global Principal Partners: <strong className="text-white">{suppliers.length}</strong>
         </p>
         <Button
-          onClick={() => setShowAddForm(!showAddForm)}
+          onClick={() => { setEditingId(null); reset(); setShowAddForm(!showAddForm); }}
           className="bg-teal-600 hover:bg-teal-500 text-white font-medium text-xs"
         >
           <Plus className="mr-1.5 h-3.5 w-3.5" />
@@ -142,13 +155,13 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
         >
           <h3 className="text-base font-bold text-white flex items-center gap-2">
             <Users className="h-4 w-4 text-teal-400" />
-            <span>Add Principal Manufacturer</span>
+            <span>{editingId ? 'Edit Principal Manufacturer' : 'Add Principal Manufacturer'}</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Company / Principal Name *
+                Company / Principal Name (English) *
               </label>
               <Input
                 placeholder="e.g. EuroPharma Fine Chemicals GmbH"
@@ -159,14 +172,19 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
             </div>
 
             <div>
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Company / Principal Name (Arabic)</label>
+              <Input dir="rtl" className="bg-slate-850 text-white border-slate-700 font-arabic text-right" {...register('name_ar')} />
+            </div>
+
+            <div>
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Country of Origin *
+                Country of Origin{editingId ? '' : ' *'}
               </label>
               <Input
                 placeholder="e.g. Germany, India, France, Spain"
                 className="bg-slate-850 text-white border-slate-700"
                 error={errors.country?.message}
-                {...register('country', { required: 'Country is required' })}
+                {...register('country', { required: editingId ? false : 'Country is required' })}
               />
             </div>
 
@@ -194,13 +212,17 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Manufacturing & Quality Capabilities Overview
+                Manufacturing & Quality Capabilities Overview (English)
               </label>
               <Input
                 placeholder="Synthesis capabilities, GMP certifications (EU-GMP, US-FDA), key chemical families..."
                 className="bg-slate-850 text-white border-slate-700"
                 {...register('description')}
               />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Manufacturing & Quality Capabilities Overview (Arabic)</label>
+              <Input dir="rtl" className="bg-slate-850 text-white border-slate-700 font-arabic text-right" {...register('description_ar')} />
             </div>
           </div>
 
@@ -209,7 +231,7 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setShowAddForm(false)}
+              onClick={() => { setEditingId(null); setShowAddForm(false); }}
               className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
               Cancel
@@ -221,7 +243,7 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
               className="bg-teal-600 hover:bg-teal-500 text-white font-medium"
             >
               <Save className="mr-1.5 h-3.5 w-3.5" />
-              <span>Save Principal</span>
+              <span>{editingId ? 'Update Principal' : 'Save Principal'}</span>
             </Button>
           </div>
         </form>
@@ -299,6 +321,8 @@ export const SuppliersManagerClient: React.FC<SuppliersManagerClientProps> = ({
                   </td>
 
                   <td className="py-3.5 px-4 text-right">
+                    <button
+                      onClick={() => handleEdit(s)} className="rounded-lg px-2 py-1 text-teal-400 hover:bg-slate-800" title="Edit Supplier">Edit</button>
                     <button
                       onClick={() => handleDelete(s.id, s.name)}
                       className="rounded-lg p-1.5 text-rose-400 hover:bg-rose-950 hover:text-rose-300"

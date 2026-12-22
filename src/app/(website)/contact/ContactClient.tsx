@@ -20,6 +20,7 @@ import { Textarea } from '@/components/atoms/Textarea';
 import { Select } from '@/components/atoms/Select';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { submitContactInquiryAction } from '@/app/actions/contact';
+import { siteConfig } from '@/config/site';
 import type { InquiryType } from '@/lib/validation/contact';
 
 interface ContactFormData {
@@ -276,14 +277,22 @@ export const ContactClient: React.FC = () => {
             <p className="mt-2 rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs font-medium text-teal-900">
               {selectedScope === 'principal_agency'
                 ? t(
-                    'Routed to Foreign Suppliers & Procurement: purchase@deltachem.com.eg, hamid@deltachem.com.eg, info@harvestpharma-eg.com',
-                    'يُوجّه هذا الطلب إلى الموردين الأجانب والمشتريات: purchase@deltachem.com.eg، hamid@deltachem.com.eg، info@harvestpharma-eg.com'
+                    'Routed to Foreign Suppliers & Procurement: purchase@deltachem.com.eg, hamid@deltachem.com.eg',
+                    'يُوجّه هذا الطلب إلى الموردين الأجانب والمشتريات: purchase@deltachem.com.eg، hamid@deltachem.com.eg'
                   )
                 : t(
                     'Routed to Local Distribution & Sales: sales@deltachem.com.eg',
                     'يُوجّه هذا الطلب إلى المبيعات والتوزيع المحلي: sales@deltachem.com.eg'
                   )}
             </p>
+            {selectedScope === 'buffer_stock' && (
+              <p className="mt-2 text-xs text-slate-700">
+                {t('Connect with Harvest Pharma directly:', 'للتواصل المباشر مع هارفست فارما:')}{' '}
+                <a href={`mailto:${siteConfig.contact.harvestEmail}`} className="font-semibold text-teal-700 underline">
+                  {siteConfig.contact.harvestEmail}
+                </a>
+              </p>
+            )}
           </div>
 
           <div>

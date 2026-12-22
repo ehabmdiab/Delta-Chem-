@@ -143,4 +143,36 @@ describe('Admin Operations & Store Management', () => {
     const recheck = await dataStore.getArticleBySlug('testing-cold-chain-loggers-in-cairo');
     expect(recheck).toBeNull();
   });
+
+  it('keeps unpublished detail URLs unavailable to public visitors', async () => {
+    const category = await dataStore.createCategory({
+      name: 'Draft Division', slug: 'draft-division-test', description: null,
+      sort_order: 99, is_published: false, name_ar: null, description_ar: null,
+    });
+    const product = await dataStore.createProduct({
+      name: 'Draft Ingredient', slug: 'draft-ingredient-test', category_id: category.id,
+      supplier_id: null, description: 'Unpublished ingredient', application: null,
+      industry: null, cas_number: null, grade_spec: null, pharmacopoeia_standards: null,
+      packaging: null, availability_status: 'On request', technical_info: null,
+      documents: [], image_url: null, is_featured: false, is_published: false,
+      seo_title: null, seo_description: null, name_ar: null, description_ar: null,
+    });
+    const article = await dataStore.createArticle({
+      title: 'Draft Article', slug: 'draft-article-test', excerpt: null, body: '<p>Draft</p>',
+      featured_image: null, author: 'DELTACHEM', category: 'Technical',
+      is_published: false, published_at: new Date().toISOString(),
+      seo_title: null, seo_description: null, title_ar: null, excerpt_ar: null, body_ar: null,
+    });
+
+    try {
+      expect(await dataStore.getCategoryBySlug(category.slug)).toBeNull();
+      expect(await dataStore.getProductBySlug(product.slug)).toBeNull();
+      expect(await dataStore.getArticleBySlug(article.slug)).toBeNull();
+      expect((await dataStore.getAllProductsAdmin()).some((item) => item.id === product.id)).toBe(true);
+    } finally {
+      await dataStore.deleteProduct(product.id);
+      await dataStore.deleteCategory(category.id);
+      await dataStore.deleteArticle(article.id);
+    }
+  });
 });

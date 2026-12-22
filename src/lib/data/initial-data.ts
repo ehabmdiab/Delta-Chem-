@@ -71,6 +71,7 @@ export const INITIAL_SUPPLIERS: Supplier[] = [
     partnership_type: 'Strategic Warehousing Partner',
     is_published: true,
     name_ar: 'هارفست فارما للخدمات اللوجستية',
+    description_ar: 'الشركة الشقيقة التي تدير مخازن دوائية معتمدة ومجهزة وفق معايير التوزيع الجيد GDP.',
     created_at: '2025-01-01T00:00:00Z',
   },
   {
@@ -82,6 +83,7 @@ export const INITIAL_SUPPLIERS: Supplier[] = [
     partnership_type: 'Authorized Principal',
     is_published: true,
     name_ar: 'شركاء التوريد العالميون المعتمدون',
+    description_ar: 'شركاء التصنيع الدوليون المعتمدون للمواد الفعالة والفيتامينات والسواغات الدوائية.',
     created_at: '2025-01-01T00:00:00Z',
   },
   {
@@ -93,6 +95,7 @@ export const INITIAL_SUPPLIERS: Supplier[] = [
     partnership_type: 'Exclusive Agent',
     is_published: true,
     name_ar: 'موردو خامات التجميل التخصصية',
+    description_ar: 'موردون عالميون معتمدون لخامات الكاربومير وفلاتر الشمس والقواعد التجميلية.',
     created_at: '2025-01-01T00:00:00Z',
   },
 ];

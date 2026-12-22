@@ -1,3 +1,4 @@
+import { isAdmin } from '@/lib/admin/require-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import { dataStore } from '@/lib/data/store';
 
@@ -6,6 +7,7 @@ interface RouteContext {
 }
 
 export async function GET(req: NextRequest, { params }: RouteContext) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { id } = await params;
     const all = await dataStore.getAllProductsAdmin();
@@ -23,6 +25,7 @@ export async function GET(req: NextRequest, { params }: RouteContext) {
 }
 
 export async function PATCH(req: NextRequest, { params }: RouteContext) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { id } = await params;
     const body = await req.json();
@@ -40,6 +43,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
 }
 
 export async function DELETE(req: NextRequest, { params }: RouteContext) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   try {
     const { id } = await params;
     const deleted = await dataStore.deleteProduct(id);

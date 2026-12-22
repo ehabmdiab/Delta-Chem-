@@ -32,8 +32,8 @@ describe('Bilingual Localization & Official Contact Coverage', () => {
     expect(SITE_CONFIG.contact.procurementEmails).toEqual([
       'purchase@deltachem.com.eg',
       'hamid@deltachem.com.eg',
-      'info@harvestpharma-eg.com',
     ]);
+    expect(SITE_CONFIG.contact.harvestEmail).toBe('info@harvestpharma-eg.com');
     expect(SITE_CONFIG.contact.hrEmail).toBe('Hr@deltachem.com.eg');
     expect(SITE_CONFIG.contact.mapsEmbedUrl).toContain('64+Abdel+Aziz+Hegazy');
     expect(SITE_CONFIG.contact.mapsDirectUrl).toContain('64+Abdel+Aziz+Hegazy');

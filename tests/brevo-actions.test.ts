@@ -52,7 +52,6 @@ describe('Brevo email service and Server Actions', () => {
     expect(getDepartmentRecipients('procurement').map((r) => r.email)).toEqual([
       'purchase@deltachem.com.eg',
       'hamid@deltachem.com.eg',
-      'info@harvestpharma-eg.com',
     ]);
     expect(getDepartmentRecipients('hr').map((r) => r.email)).toEqual([
       'Hr@deltachem.com.eg',
@@ -116,7 +115,6 @@ describe('Brevo email service and Server Actions', () => {
     expect(procBody.to.map((r) => r.email)).toEqual([
       'purchase@deltachem.com.eg',
       'hamid@deltachem.com.eg',
-      'info@harvestpharma-eg.com',
     ]);
     expect(procBody.htmlContent).toContain('&lt;verified&gt;');
     expect(procBody.replyTo?.email).toBe('hans@global-api.de');

@@ -19,14 +19,11 @@ CREATE POLICY "Allow authenticated users to read profiles"
   TO authenticated
   USING (true);
 
-CREATE POLICY "Allow users to update own profile"
-  ON public.profiles FOR UPDATE
-  TO authenticated
-  USING (auth.uid() = id);
+-- Profile roles are assigned only by the service role in Supabase dashboard.
 
 -- 2. Categories Table
 CREATE TABLE IF NOT EXISTS public.categories (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   name TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
   description TEXT,
@@ -48,14 +45,15 @@ CREATE POLICY "Allow public read access to published categories"
 CREATE POLICY "Allow authenticated admin full access to categories"
   ON public.categories FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 3. Suppliers Table
 CREATE TABLE IF NOT EXISTS public.suppliers (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   name TEXT NOT NULL,
   description TEXT,
+  country TEXT,
   logo_url TEXT,
   website_url TEXT,
   partnership_type TEXT DEFAULT 'Authorized Partner',
@@ -75,16 +73,16 @@ CREATE POLICY "Allow public read access to published suppliers"
 CREATE POLICY "Allow authenticated admin full access to suppliers"
   ON public.suppliers FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 4. Products Table
 CREATE TABLE IF NOT EXISTS public.products (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   name TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
-  category_id UUID REFERENCES public.categories(id) ON DELETE SET NULL,
-  supplier_id UUID REFERENCES public.suppliers(id) ON DELETE SET NULL,
+  category_id TEXT REFERENCES public.categories(id) ON DELETE SET NULL,
+  supplier_id TEXT REFERENCES public.suppliers(id) ON DELETE SET NULL,
   description TEXT,
   application TEXT,
   industry TEXT,
@@ -121,12 +119,12 @@ CREATE POLICY "Allow public read access to published products"
 CREATE POLICY "Allow authenticated admin full access to products"
   ON public.products FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 5. Articles Table (News & Insights)
 CREATE TABLE IF NOT EXISTS public.articles (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   title TEXT NOT NULL,
   slug TEXT NOT NULL UNIQUE,
   excerpt TEXT,
@@ -158,12 +156,12 @@ CREATE POLICY "Allow public read access to published articles"
 CREATE POLICY "Allow authenticated admin full access to articles"
   ON public.articles FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 6. Pages Table (Editable Structured Page Content)
 CREATE TABLE IF NOT EXISTS public.pages (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   slug TEXT NOT NULL UNIQUE,
   title TEXT NOT NULL,
   content JSONB NOT NULL DEFAULT '{}'::jsonb,
@@ -185,24 +183,25 @@ CREATE POLICY "Allow public read access to published pages"
 CREATE POLICY "Allow authenticated admin full access to pages"
   ON public.pages FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 7. Request for Quote (RFQs) Table
 CREATE TABLE IF NOT EXISTS public.rfqs (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   reference_number TEXT NOT NULL UNIQUE,
   company_name TEXT NOT NULL,
   contact_person TEXT NOT NULL,
   email TEXT NOT NULL,
   phone TEXT NOT NULL,
-  product_id UUID REFERENCES public.products(id) ON DELETE SET NULL,
+  product_id TEXT REFERENCES public.products(id) ON DELETE SET NULL,
   product_name TEXT NOT NULL,
   required_quantity TEXT NOT NULL,
   grade_spec TEXT,
   application TEXT,
   target_delivery_date TEXT,
   additional_comments TEXT,
+  notes TEXT,
   status TEXT NOT NULL DEFAULT 'new',
   notification_status TEXT NOT NULL DEFAULT 'pending',
   created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
@@ -223,12 +222,12 @@ CREATE POLICY "Allow public visitors to insert RFQ"
 CREATE POLICY "Allow authenticated admins to view and manage RFQs"
   ON public.rfqs FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));
 
 -- 8. Site Settings Table
 CREATE TABLE IF NOT EXISTS public.site_settings (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   key TEXT NOT NULL UNIQUE,
   value JSONB NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
@@ -244,5 +243,5 @@ CREATE POLICY "Allow public read access to site_settings"
 CREATE POLICY "Allow authenticated admin to update site_settings"
   ON public.site_settings FOR ALL
   TO authenticated
-  USING (true)
-  WITH CHECK (true);
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role = 'admin'));

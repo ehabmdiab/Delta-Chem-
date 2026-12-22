@@ -25,11 +25,14 @@ interface InsightsManagerClientProps {
 
 interface NewArticleFormData {
   title: string;
+  title_ar?: string;
   slug: string;
   category: string;
   author: string;
   excerpt: string;
+  excerpt_ar?: string;
   body: string;
+  body_ar?: string;
 }
 
 export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
@@ -39,6 +42,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const {
     register,
@@ -70,8 +74,8 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
     setErrorMessage(null);
 
     try {
-      const res = await fetch('/api/admin/insights', {
-        method: 'POST',
+      const res = await fetch(editingId ? `/api/admin/insights/${editingId}` : '/api/admin/insights', {
+        method: editingId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
@@ -81,7 +85,8 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
         throw new Error(json.error || 'Failed to create article');
       }
 
-      setArticles((prev) => [json.article, ...prev]);
+      setArticles((prev) => editingId ? prev.map((item) => item.id === editingId ? json.article : item) : [...prev, json.article]);
+      setEditingId(null);
       reset();
       setShowAddForm(false);
     } catch (err) {
@@ -89,6 +94,13 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleEdit = (art: Article) => {
+    setEditingId(art.id);
+    reset({ title: art.title, title_ar: art.title_ar ?? '', slug: art.slug, category: art.category, author: art.author, excerpt: art.excerpt ?? '', excerpt_ar: art.excerpt_ar ?? '', body: art.body, body_ar: art.body_ar ?? '' });
+    setShowAddForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleTogglePublish = async (art: Article) => {
@@ -133,7 +145,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
           Published Technical Articles: <strong className="text-white">{articles.length}</strong>
         </p>
         <Button
-          onClick={() => setShowAddForm(!showAddForm)}
+          onClick={() => { setEditingId(null); reset(); setShowAddForm(!showAddForm); }}
           className="bg-teal-600 hover:bg-teal-500 text-white font-medium text-xs"
         >
           <Plus className="mr-1.5 h-3.5 w-3.5" />
@@ -162,7 +174,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Article Title *
+                Article Title (English) *
               </label>
               <Input
                 placeholder="e.g. Navigating EDA Regulatory Dossiers for High-Potency APIs"
@@ -170,6 +182,11 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
                 error={errors.title?.message}
                 {...register('title', { required: 'Title is required' })}
               />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Article Title (Arabic)</label>
+              <Input dir="rtl" className="bg-slate-850 text-white border-slate-700 font-arabic text-right" {...register('title_ar')} />
             </div>
 
             <div>
@@ -217,7 +234,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Executive Abstract / Excerpt
+                Executive Abstract / Excerpt (English)
               </label>
               <Textarea
                 rows={2}
@@ -228,8 +245,13 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
             </div>
 
             <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Executive Abstract / Excerpt (Arabic)</label>
+              <Textarea rows={2} dir="rtl" className="bg-slate-850 text-white border-slate-700 font-arabic text-right" {...register('excerpt_ar')} />
+            </div>
+
+            <div className="sm:col-span-2">
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Full Article HTML Body *
+                Full Article HTML Body (English) *
               </label>
               <Textarea
                 rows={6}
@@ -239,6 +261,10 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
                 {...register('body', { required: 'Body content is required' })}
               />
             </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Full Article HTML Body (Arabic)</label>
+              <Textarea rows={6} dir="rtl" className="bg-slate-850 text-white border-slate-700 font-arabic text-right" {...register('body_ar')} />
+            </div>
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
@@ -246,7 +272,7 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setShowAddForm(false)}
+              onClick={() => { setEditingId(null); setShowAddForm(false); }}
               className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
               Cancel
@@ -331,6 +357,8 @@ export const InsightsManagerClient: React.FC<InsightsManagerClientProps> = ({
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
 
+                    <button
+                      onClick={() => handleEdit(art)} className="rounded-lg px-2 py-1 text-teal-400 hover:bg-slate-800" title="Edit Article">Edit</button>
                     <button
                       onClick={() => handleDelete(art.id, art.title)}
                       className="rounded-lg p-1.5 text-rose-400 hover:bg-rose-950 hover:text-rose-300"

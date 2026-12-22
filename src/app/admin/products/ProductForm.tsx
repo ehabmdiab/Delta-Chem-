@@ -114,7 +114,7 @@ export const ProductForm: React.FC<ProductFormProps> = ({
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, supplier_id: data.supplier_id || null }),
       });
 
       const json = await res.json();

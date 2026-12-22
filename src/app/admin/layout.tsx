@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation';
+import { isAdmin } from '@/lib/admin/require-admin';
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { AdminSidebar } from '@/components/organisms/AdminSidebar';
@@ -14,11 +16,12 @@ export const metadata = {
   description: 'Enterprise Content Management & B2B Inquiry Operations for DELTACHEM',
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  if (!(await isAdmin())) redirect('/admin-login');
   return (
     <div className="min-h-screen bg-slate-900 flex">
       {/* Sidebar */}

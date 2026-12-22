@@ -1,3 +1,4 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   Category,
   Product,
@@ -16,8 +17,22 @@ import {
   INITIAL_RFQS,
 } from './initial-data';
 
-// Server-side in-memory store that preserves edits in current runtime
-// and integrates with Supabase PostgreSQL when credentials are provided.
+// The static export uses bundled starter content. A server deployment requires Supabase.
+const staticExport = process.env.GITHUB_PAGES === 'true';
+function database(): SupabaseClient | null {
+  if (staticExport || process.env.VITEST === 'true') return null;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key || url.includes('placeholder') || key.includes('placeholder')) {
+    throw new Error('Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
+  }
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+function unwrap<T>(result: { data: T | null; error: { message: string } | null }): T {
+  if (result.error) throw new Error(result.error.message);
+  return result.data as T;
+}
+
 class DataStore {
   private categories: Category[] = [...INITIAL_CATEGORIES];
   private products: Product[] = [...INITIAL_PRODUCTS];
@@ -26,22 +41,43 @@ class DataStore {
   private rfqs: RFQ[] = [...INITIAL_RFQS];
   private siteSettings: SiteSettings = { ...INITIAL_SITE_SETTINGS };
 
+  private async refresh() {
+    const db = database();
+    if (!db) return;
+    const [categories, suppliers, products, articles, rfqs, settings] = await Promise.all([
+      db.from('categories').select('*'), db.from('suppliers').select('*'),
+      db.from('products').select('*'), db.from('articles').select('*'),
+      db.from('rfqs').select('*'), db.from('site_settings').select('value').eq('key', 'main').maybeSingle(),
+    ]);
+    this.categories = unwrap<Category[]>(categories);
+    this.suppliers = unwrap<Supplier[]>(suppliers);
+    this.products = unwrap<Product[]>(products);
+    this.articles = unwrap<Article[]>(articles);
+    this.rfqs = unwrap<RFQ[]>(rfqs);
+    if (settings.error) throw new Error(settings.error.message);
+    this.siteSettings = (settings.data?.value as SiteSettings | undefined) ?? INITIAL_SITE_SETTINGS;
+  }
+
   // CATEGORIES
   async getCategories(): Promise<Category[]> {
+    await this.refresh();
     return this.categories
       .filter((c) => c.is_published)
       .sort((a, b) => a.sort_order - b.sort_order);
   }
 
   async getAllCategoriesAdmin(): Promise<Category[]> {
+    await this.refresh();
     return [...this.categories].sort((a, b) => a.sort_order - b.sort_order);
   }
 
   async getCategoryBySlug(slug: string): Promise<Category | null> {
-    return this.categories.find((c) => c.slug === slug) || null;
+    await this.refresh();
+    return this.categories.find((c) => c.slug === slug && c.is_published) || null;
   }
 
   async createCategory(category: Omit<Category, 'id' | 'created_at' | 'updated_at'>): Promise<Category> {
+    const db = database(); if (db) return unwrap<Category>(await db.from('categories').insert(category).select().single());
     const newCat: Category = {
       ...category,
       id: `cat-${Date.now()}`,
@@ -53,6 +89,7 @@ class DataStore {
   }
 
   async updateCategory(id: string, updates: Partial<Category>): Promise<Category | null> {
+    const db = database(); if (db) return unwrap<Category | null>(await db.from('categories').update({ ...updates, updated_at: new Date().toISOString() }).eq('id', id).select().maybeSingle());
     const index = this.categories.findIndex((c) => c.id === id);
     if (index === -1) return null;
     this.categories[index] = {
@@ -64,6 +101,7 @@ class DataStore {
   }
 
   async deleteCategory(id: string): Promise<boolean> {
+    const db = database(); if (db) return !!unwrap<{ id: string } | null>(await db.from('categories').delete().eq('id', id).select('id').maybeSingle());
     const index = this.categories.findIndex((c) => c.id === id);
     if (index === -1) return false;
     this.categories.splice(index, 1);
@@ -79,6 +117,7 @@ class DataStore {
     limit?: number;
     page?: number;
   }): Promise<{ products: Product[]; total: number }> {
+    await this.refresh();
     let list = this.products.filter((p) => p.is_published);
 
     if (params?.categorySlug) {
@@ -140,6 +179,7 @@ class DataStore {
   }
 
   async getAllProductsAdmin(): Promise<Product[]> {
+    await this.refresh();
     return this.products.map((prod) => ({
       ...prod,
       category: this.categories.find((c) => c.id === prod.category_id) || null,
@@ -148,7 +188,8 @@ class DataStore {
   }
 
   async getProductBySlug(slug: string): Promise<Product | null> {
-    const prod = this.products.find((p) => p.slug === slug);
+    await this.refresh();
+    const prod = this.products.find((p) => p.slug === slug && p.is_published);
     if (!prod) return null;
     return {
       ...prod,
@@ -158,6 +199,7 @@ class DataStore {
   }
 
   async getProductById(id: string): Promise<Product | null> {
+    await this.refresh();
     const prod = this.products.find((p) => p.id === id);
     if (!prod) return null;
     return {
@@ -170,6 +212,7 @@ class DataStore {
   async createProduct(
     product: Omit<Product, 'id' | 'created_at' | 'updated_at'>
   ): Promise<Product> {
+    const db = database(); if (db) return unwrap<Product>(await db.from('products').insert(product).select().single());
     const newProd: Product = {
       ...product,
       id: `prod-${Date.now()}`,
@@ -181,6 +224,7 @@ class DataStore {
   }
 
   async updateProduct(id: string, updates: Partial<Product>): Promise<Product | null> {
+    const db = database(); if (db) return unwrap<Product | null>(await db.from('products').update({ ...updates, updated_at: new Date().toISOString() }).eq('id', id).select().maybeSingle());
     const index = this.products.findIndex((p) => p.id === id);
     if (index === -1) return null;
     this.products[index] = {
@@ -192,6 +236,7 @@ class DataStore {
   }
 
   async deleteProduct(id: string): Promise<boolean> {
+    const db = database(); if (db) return !!unwrap<{ id: string } | null>(await db.from('products').delete().eq('id', id).select('id').maybeSingle());
     const index = this.products.findIndex((p) => p.id === id);
     if (index === -1) return false;
     this.products.splice(index, 1);
@@ -200,6 +245,7 @@ class DataStore {
 
   // ARTICLES (News & Insights)
   async getArticles(params?: { limit?: number; category?: string }): Promise<Article[]> {
+    await this.refresh();
     let list = this.articles.filter((a) => a.is_published);
     if (params?.category) {
       list = list.filter((a) => a.category === params.category);
@@ -212,16 +258,19 @@ class DataStore {
   }
 
   async getAllArticlesAdmin(): Promise<Article[]> {
+    await this.refresh();
     return [...this.articles].sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     );
   }
 
   async getArticleBySlug(slug: string): Promise<Article | null> {
-    return this.articles.find((a) => a.slug === slug) || null;
+    await this.refresh();
+    return this.articles.find((a) => a.slug === slug && a.is_published) || null;
   }
 
   async createArticle(article: Omit<Article, 'id' | 'created_at' | 'updated_at'>): Promise<Article> {
+    const db = database(); if (db) return unwrap<Article>(await db.from('articles').insert(article).select().single());
     const newArt: Article = {
       ...article,
       id: `art-${Date.now()}`,
@@ -233,6 +282,7 @@ class DataStore {
   }
 
   async updateArticle(id: string, updates: Partial<Article>): Promise<Article | null> {
+    const db = database(); if (db) return unwrap<Article | null>(await db.from('articles').update({ ...updates, updated_at: new Date().toISOString() }).eq('id', id).select().maybeSingle());
     const index = this.articles.findIndex((a) => a.id === id);
     if (index === -1) return null;
     this.articles[index] = {
@@ -244,6 +294,7 @@ class DataStore {
   }
 
   async deleteArticle(id: string): Promise<boolean> {
+    const db = database(); if (db) return !!unwrap<{ id: string } | null>(await db.from('articles').delete().eq('id', id).select('id').maybeSingle());
     const index = this.articles.findIndex((a) => a.id === id);
     if (index === -1) return false;
     this.articles.splice(index, 1);
@@ -252,14 +303,17 @@ class DataStore {
 
   // SUPPLIERS
   async getSuppliers(): Promise<Supplier[]> {
+    await this.refresh();
     return this.suppliers.filter((s) => s.is_published);
   }
 
   async getAllSuppliersAdmin(): Promise<Supplier[]> {
+    await this.refresh();
     return [...this.suppliers];
   }
 
   async createSupplier(supplier: Omit<Supplier, 'id' | 'created_at'>): Promise<Supplier> {
+    const db = database(); if (db) return unwrap<Supplier>(await db.from('suppliers').insert(supplier).select().single());
     const newSup: Supplier = {
       ...supplier,
       id: `sup-${Date.now()}`,
@@ -270,6 +324,7 @@ class DataStore {
   }
 
   async updateSupplier(id: string, updates: Partial<Supplier>): Promise<Supplier | null> {
+    const db = database(); if (db) return unwrap<Supplier | null>(await db.from('suppliers').update(updates).eq('id', id).select().maybeSingle());
     const index = this.suppliers.findIndex((s) => s.id === id);
     if (index === -1) return null;
     this.suppliers[index] = {
@@ -280,6 +335,7 @@ class DataStore {
   }
 
   async deleteSupplier(id: string): Promise<boolean> {
+    const db = database(); if (db) return !!unwrap<{ id: string } | null>(await db.from('suppliers').delete().eq('id', id).select('id').maybeSingle());
     const index = this.suppliers.findIndex((s) => s.id === id);
     if (index === -1) return false;
     this.suppliers.splice(index, 1);
@@ -288,12 +344,14 @@ class DataStore {
 
   // RFQ SYSTEM
   async getRFQs(): Promise<RFQ[]> {
+    await this.refresh();
     return [...this.rfqs].sort(
       (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
     );
   }
 
   async getRFQById(id: string): Promise<RFQ | null> {
+    await this.refresh();
     return this.rfqs.find((r) => r.id === id) || null;
   }
 
@@ -313,11 +371,13 @@ class DataStore {
       created_at: new Date().toISOString(),
     };
 
+    const db = database(); if (db) return unwrap<RFQ>(await db.from('rfqs').insert(newRfq).select().single());
     this.rfqs.unshift(newRfq);
     return newRfq;
   }
 
   async updateRFQStatus(id: string, status: RFQStatus): Promise<RFQ | null> {
+    const db = database(); if (db) return unwrap<RFQ | null>(await db.from('rfqs').update({ status }).eq('id', id).select().maybeSingle());
     const index = this.rfqs.findIndex((r) => r.id === id);
     if (index === -1) return null;
     this.rfqs[index] = {
@@ -329,10 +389,12 @@ class DataStore {
 
   // SITE SETTINGS
   async getSiteSettings(): Promise<SiteSettings> {
+    await this.refresh();
     return { ...this.siteSettings };
   }
 
   async updateSiteSettings(updates: Partial<SiteSettings>): Promise<SiteSettings> {
+    const db = database(); if (db) { const current = await this.getSiteSettings(); return unwrap<{ value: SiteSettings }>(await db.from('site_settings').upsert({ id: 'main', key: 'main', value: { ...current, ...updates }, updated_at: new Date().toISOString() }, { onConflict: 'key' }).select('value').single()).value; }
     this.siteSettings = {
       ...this.siteSettings,
       ...updates,

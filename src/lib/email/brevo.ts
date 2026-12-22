@@ -35,7 +35,6 @@ const DEPARTMENT_RECIPIENTS: Record<DepartmentKey, readonly BrevoRecipient[]> = 
   procurement: [
     { email: 'purchase@deltachem.com.eg', name: 'DELTACHEM Procurement' },
     { email: 'hamid@deltachem.com.eg', name: 'DELTACHEM International Suppliers' },
-    { email: 'info@harvestpharma-eg.com', name: 'Harvest Pharma Procurement' },
   ],
   hr: [{ email: 'Hr@deltachem.com.eg', name: 'DELTACHEM Human Resources' }],
 };

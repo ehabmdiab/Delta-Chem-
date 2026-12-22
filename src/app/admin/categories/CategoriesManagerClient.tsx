@@ -26,6 +26,7 @@ interface NewCategoryFormData {
   slug: string;
   name_ar?: string;
   description?: string;
+  description_ar?: string;
   sort_order: number;
 }
 
@@ -37,6 +38,7 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
 
   const {
     register,
@@ -67,8 +69,8 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
     setErrorMessage(null);
 
     try {
-      const res = await fetch('/api/admin/categories', {
-        method: 'POST',
+      const res = await fetch(editingId ? `/api/admin/categories/${editingId}` : '/api/admin/categories', {
+        method: editingId ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
@@ -78,7 +80,10 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
         throw new Error(json.error || 'Failed to create category');
       }
 
-      setCategories((prev) => [...prev, json.category]);
+      setCategories((prev) => editingId
+        ? prev.map((item) => item.id === editingId ? json.category : item)
+        : [...prev, json.category]);
+      setEditingId(null);
       reset({ sort_order: categories.length + 2 });
       setShowAddForm(false);
     } catch (err) {
@@ -86,6 +91,13 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleEdit = (cat: Category) => {
+    setEditingId(cat.id);
+    reset({ name: cat.name, slug: cat.slug, name_ar: cat.name_ar ?? '', description: cat.description ?? '', description_ar: cat.description_ar ?? '', sort_order: cat.sort_order });
+    setShowAddForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleTogglePublish = async (cat: Category) => {
@@ -138,7 +150,7 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
           Total Taxonomy Categories: <strong className="text-white">{categories.length}</strong>
         </p>
         <Button
-          onClick={() => setShowAddForm(!showAddForm)}
+          onClick={() => { setEditingId(null); reset(); setShowAddForm(!showAddForm); }}
           className="bg-teal-600 hover:bg-teal-500 text-white font-medium text-xs"
         >
           <Plus className="mr-1.5 h-3.5 w-3.5" />
@@ -161,7 +173,7 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
         >
           <h3 className="text-base font-bold text-white flex items-center gap-2">
             <Layers className="h-4 w-4 text-teal-400" />
-            <span>Create New Product Category</span>
+            <span>{editingId ? 'Edit Product Category' : 'Create New Product Category'}</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -222,12 +234,20 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">
-                Brief Description
+                Brief Description (English)
               </label>
               <Input
                 placeholder="Functional description of this ingredient family..."
                 className="bg-slate-850 text-white border-slate-700"
                 {...register('description')}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold uppercase text-slate-300 mb-1">Brief Description (Arabic)</label>
+              <Input
+                dir="rtl"
+                className="bg-slate-850 text-white border-slate-700 font-arabic text-right"
+                {...register('description_ar')}
               />
             </div>
           </div>
@@ -237,7 +257,7 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setShowAddForm(false)}
+              onClick={() => { setEditingId(null); setShowAddForm(false); }}
               className="border-slate-700 text-slate-300 hover:bg-slate-800"
             >
               Cancel
@@ -249,7 +269,7 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
               className="bg-teal-600 hover:bg-teal-500 text-white font-medium"
             >
               <Save className="mr-1.5 h-3.5 w-3.5" />
-              <span>Save Category</span>
+              <span>{editingId ? 'Update Category' : 'Save Category'}</span>
             </Button>
           </div>
         </form>
@@ -319,6 +339,8 @@ export const CategoriesManagerClient: React.FC<CategoriesManagerClientProps> = (
                   </td>
 
                   <td className="py-3.5 px-4 text-right">
+                    <button
+                      onClick={() => handleEdit(cat)} className="rounded-lg px-2 py-1 text-teal-400 hover:bg-slate-800" title="Edit Category">Edit</button>
                     <button
                       onClick={() => handleDelete(cat.id, cat.name)}
                       className="rounded-lg p-1.5 text-rose-400 hover:bg-rose-950 hover:text-rose-300"

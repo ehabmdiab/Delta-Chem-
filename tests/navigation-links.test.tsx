@@ -109,7 +109,7 @@ describe('Navbar and Footer navigation links', () => {
       'mailto:hamid@deltachem.com.eg'
     );
     expect(
-      screen.getByRole('link', { name: 'info@harvestpharma-eg.com' }).getAttribute('href')
+      screen.getByRole('link', { name: /info@harvestpharma-eg.com/ }).getAttribute('href')
     ).toBe('mailto:info@harvestpharma-eg.com');
     expect(screen.getByRole('link', { name: 'Hr@deltachem.com.eg' }).getAttribute('href')).toBe(
       'mailto:Hr@deltachem.com.eg'

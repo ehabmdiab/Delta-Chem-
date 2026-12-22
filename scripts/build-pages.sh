@@ -22,7 +22,7 @@ tar -C "$ROOT" \
 # Keep dependencies out of the copy; link them in.
 ln -s "$ROOT/node_modules" "$WORK/node_modules"
 
-rm -rf "$WORK/src/app/admin" "$WORK/src/app/api" "$WORK/tests"
+rm -rf "$WORK/src/app/admin" "$WORK/src/app/admin-login" "$WORK/src/app/api" "$WORK/tests"
 
 # Static GitHub Pages export does not run Next.js Server Actions; stub the form
 # handlers in the throwaway build copy so static export completes cleanly.

@@ -97,6 +97,13 @@ export const Footer: React.FC = () => {
                   'مخازن دوائية معتمدة ومجهزة بأنظمة مراقبة الحرارة والرطوبة والتوصيل السريع.'
                 )}
               </p>
+              <a
+                href={`mailto:${siteConfig.contact.harvestEmail}`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 transition hover:text-white"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{t('Connect with Harvest Pharma', 'تواصل مع هارفست فارما')}: {siteConfig.contact.harvestEmail}</span>
+              </a>
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <a
                   href={siteConfig.contact.warehouseUrl}

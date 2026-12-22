@@ -25,15 +25,6 @@ interface PartnersClientProps {
 export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => {
   const { t, locale } = useLanguage();
 
-  const supplierDescriptionsAr: Record<string, string> = {
-    'sup-harvest':
-      'الشركة الشقيقة التي تدير مخازن دوائية معتمدة ومجهزة وفق معايير التوزيع الجيد GDP.',
-    'sup-global-apis':
-      'شركاء التصنيع الدوليون المعتمدون للمواد الفعالة والفيتامينات والسواغات الدوائية.',
-    'sup-euroderma':
-      'موردون عالميون معتمدون لخامات الكاربومير وفلاتر الشمس والقواعد التجميلية.',
-  };
-
   return (
     <>
       {/* 1. Hero */}
@@ -136,10 +127,7 @@ export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {suppliers.map((supplier, idx) => {
               const displayName = locale === 'ar' && supplier.name_ar ? supplier.name_ar : supplier.name;
-              const displayDesc =
-                locale === 'ar' && supplierDescriptionsAr[supplier.id]
-                  ? supplierDescriptionsAr[supplier.id]
-                  : supplier.description;
+              const displayDesc = t(supplier.description || '', supplier.description_ar);
 
               return (
                 <Reveal

@@ -1,8 +1,9 @@
 'use server';
 
-import { dataStore } from '@/lib/data/store';
 import { escapeHtml, sendBrevoEmail, type DepartmentKey } from '@/lib/email/brevo';
+import { createInquiryReference } from '@/lib/email/reference';
 import { sendRfqNotification } from '@/lib/email/rfq-notifier';
+import type { RFQ } from '@/types';
 import {
   careerApplicationSchema,
   contactInquirySchema,
@@ -72,7 +73,9 @@ export async function submitRfqAction(
     };
   }
 
-  const rfq = await dataStore.createRFQ({
+  const rfq: RFQ = {
+    id: crypto.randomUUID(),
+    reference_number: createInquiryReference('RFQ'),
     company_name: parsed.data.company_name,
     contact_person: parsed.data.contact_person,
     email: parsed.data.email,
@@ -84,7 +87,10 @@ export async function submitRfqAction(
     application: parsed.data.application || null,
     target_delivery_date: parsed.data.target_delivery_date || null,
     additional_comments: parsed.data.additional_comments || null,
-  });
+    status: 'new',
+    notification_status: 'pending',
+    created_at: new Date().toISOString(),
+  };
 
   const emailResult = await sendRfqNotification(rfq);
   if (!emailResult.success) {
@@ -122,26 +128,14 @@ export async function submitContactInquiryAction(
   const department: DepartmentKey =
     parsed.data.inquiry_type === 'principal_agency' ? 'procurement' : 'sales';
 
-  const rfq = await dataStore.createRFQ({
-    company_name: parsed.data.company_name,
-    contact_person: parsed.data.contact_person,
-    email: parsed.data.email,
-    phone: parsed.data.phone,
-    product_id: null,
-    product_name: `[Inquiry: ${parsed.data.inquiry_type}]`,
-    required_quantity: 'N/A',
-    grade_spec: null,
-    application: parsed.data.inquiry_type,
-    target_delivery_date: null,
-    additional_comments: parsed.data.message,
-  });
+  const referenceNumber = createInquiryReference('INQ');
 
   const deptLabel =
     department === 'procurement'
       ? 'International Suppliers & Procurement'
       : 'Local Distribution & Sales';
 
-  const safeRef = escapeHtml(rfq.reference_number);
+  const safeRef = escapeHtml(referenceNumber);
   const safeCompany = escapeHtml(parsed.data.company_name);
   const safePerson = escapeHtml(parsed.data.contact_person);
   const safeEmail = escapeHtml(parsed.data.email);
@@ -172,7 +166,7 @@ export async function submitContactInquiryAction(
   `;
 
   const textContent = [
-    `DELTACHEM ${deptLabel} Inquiry (${rfq.reference_number})`,
+    `DELTACHEM ${deptLabel} Inquiry (${referenceNumber})`,
     `Company: ${parsed.data.company_name}`,
     `Contact: ${parsed.data.contact_person}`,
     `Email: ${parsed.data.email}`,
@@ -183,7 +177,7 @@ export async function submitContactInquiryAction(
 
   const emailResult = await sendBrevoEmail({
     department,
-    subject: `[${deptLabel}] ${rfq.reference_number} — ${parsed.data.company_name}`,
+    subject: `[${deptLabel}] ${referenceNumber} — ${parsed.data.company_name}`,
     htmlContent,
     textContent,
     replyTo: { email: parsed.data.email, name: parsed.data.contact_person },
@@ -198,7 +192,7 @@ export async function submitContactInquiryAction(
     };
   }
 
-  return { success: true, referenceNumber: rfq.reference_number, department };
+  return { success: true, referenceNumber, department };
 }
 
 export async function submitCareerApplicationAction(
@@ -252,7 +246,7 @@ export async function submitCareerApplicationAction(
     return { success: false, error: pdfCheck.error };
   }
 
-  const referenceNumber = `HR-${new Date().getUTCFullYear()}-${String(Date.now()).slice(-6)}`;
+  const referenceNumber = createInquiryReference('HR');
   const safeFilename = generateSafeCvFilename(parsed.data.full_name);
   const base64Cv = Buffer.from(bytes).toString('base64');
 

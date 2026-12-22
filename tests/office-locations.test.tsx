@@ -120,7 +120,7 @@ describe('Office Locations & Maps Coverage', () => {
     fireEvent.change(scopeSelect, { target: { value: 'principal_agency' } });
     expect(
       screen.getByText(/Routed to Foreign Suppliers & Procurement:/i).textContent
-    ).toContain('purchase@deltachem.com.eg, hamid@deltachem.com.eg, info@harvestpharma-eg.com');
+    ).toContain('purchase@deltachem.com.eg, hamid@deltachem.com.eg');
   });
 
   it('renders both Cairo Head Office and Headquarters & Warehouse on AboutClient', () => {
