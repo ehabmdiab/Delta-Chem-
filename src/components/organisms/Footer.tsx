@@ -12,7 +12,6 @@ import {
   Clock,
   ExternalLink,
   Lock,
-  MessageCircle,
   Smartphone,
   Warehouse,
 } from 'lucide-react';
@@ -295,8 +294,8 @@ export const Footer: React.FC = () => {
                 </div>
               </li>
 
-              {/* Mobiles (Call) + Dedicated WhatsApp */}
-              <li className="space-y-2">
+              {/* Mobiles (Call) */}
+              <li>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   {siteConfig.contact.mobiles.map((mob) => (
                     <a
@@ -309,20 +308,6 @@ export const Footer: React.FC = () => {
                     </a>
                   ))}
                 </div>
-                <a
-                  href={siteConfig.contact.whatsapp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-2 rounded-lg border border-emerald-700/60 bg-emerald-950/60 px-2.5 py-1.5 transition hover:bg-emerald-600 hover:text-white"
-                >
-                  <span className="inline-flex items-center gap-1.5 font-mono text-emerald-300">
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    <span>{siteConfig.contact.whatsapp.display}</span>
-                  </span>
-                  <span className="text-[11px] font-bold text-emerald-300">
-                    {t('WhatsApp', 'واتساب')}
-                  </span>
-                </a>
               </li>
 
               {/* Department Emails */}

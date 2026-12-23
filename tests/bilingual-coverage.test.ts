@@ -8,7 +8,7 @@ import {
 } from '@/lib/data/initial-data';
 
 describe('Bilingual Localization & Official Contact Coverage', () => {
-  it('should have official Head Office address, landlines, mobiles, WhatsApp, and map URLs in SITE_CONFIG', () => {
+  it('should have official Head Office address, landlines, mobiles, and map URLs in SITE_CONFIG', () => {
     expect(SITE_CONFIG.contact.address).toContain('64 Abdel Aziz Hegazy');
     expect(SITE_CONFIG.contact.address_ar).toContain('٦٤ شارع عبد العزيز حجازي');
     expect(SITE_CONFIG.contact.landlines.map((l) => l.display)).toEqual([
@@ -23,11 +23,6 @@ describe('Bilingual Localization & Official Contact Coverage', () => {
       '+201003875503',
       '+201210110609',
     ]);
-    expect(SITE_CONFIG.contact.whatsapp).toEqual({
-      display: '010 02998498',
-      tel: '+201002998498',
-      url: 'https://wa.me/201002998498',
-    });
     expect(SITE_CONFIG.contact.salesEmail).toBe('sales@deltachem.com.eg');
     expect(SITE_CONFIG.contact.procurementEmails).toEqual([
       'purchase@deltachem.com.eg',

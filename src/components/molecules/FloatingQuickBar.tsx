@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { RfqModal } from '@/components/molecules/RfqModal';
 import { siteConfig } from '@/config/site';
 import { SPRING_SNAPPY, CROSSFADE_REDUCED } from '@/lib/motion';
-import { Sparkles, Phone, ArrowUp, MessageCircle } from 'lucide-react';
+import { Sparkles, Phone, ArrowUp } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
 
 export const FloatingQuickBar: React.FC = () => {
@@ -49,20 +49,6 @@ export const FloatingQuickBar: React.FC = () => {
                 {t('Quick RFQ', 'طلب تسعير')}
               </span>
             </button>
-
-            {/* Direct WhatsApp Button */}
-            <a
-              href={siteConfig.contact.whatsapp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={t(
-                `WhatsApp (${siteConfig.contact.whatsapp.display})`,
-                `واتساب (${siteConfig.contact.whatsapp.display})`
-              )}
-              className="flex cursor-pointer items-center justify-center rounded-full border border-emerald-400/60 bg-emerald-600 p-3 text-white shadow-xl transition-transform hover:scale-[1.05] hover:bg-emerald-500 active:scale-95"
-            >
-              <MessageCircle className="h-4 w-4" />
-            </a>
 
             {/* Direct Landline Call Button */}
             <a

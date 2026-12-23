@@ -318,7 +318,7 @@ export const AboutClient: React.FC = () => {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-bold text-slate-500">{t('Mobile & WhatsApp', 'الموبايل والواتساب')}</dt>
+                  <dt className="font-bold text-slate-500">{t('Mobile', 'الموبايل')}</dt>
                   <dd className="mt-0.5 font-mono font-bold text-slate-900">
                     {SITE_CONFIG.contact.mobiles.map((m) => m.display).join(' / ')}
                   </dd>

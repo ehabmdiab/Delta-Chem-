@@ -5,7 +5,7 @@ import { Product } from '@/types';
 import { Button } from '@/components/atoms/Button';
 import { RfqModal } from '@/components/molecules/RfqModal';
 import { useSiteConfig } from '@/lib/use-site-config';
-import { Phone, FileQuestion, MessageCircle } from 'lucide-react';
+import { Phone, FileQuestion } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
 
 export const ProductDetailClient: React.FC<{ product: Product }> = ({ product }) => {
@@ -39,18 +39,6 @@ export const ProductDetailClient: React.FC<{ product: Product }> = ({ product })
         >
           {t('Request a Quote (RFQ)', 'طلب عرض أسعار (RFQ)')}
         </Button>
-
-        <a
-          href={siteConfig.contact.whatsapp.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-emerald-500"
-        >
-          <MessageCircle className="h-4 w-4" />
-          <span>
-            {t('WhatsApp:', 'واتساب:')} {siteConfig.contact.whatsapp.display}
-          </span>
-        </a>
 
         <a
           href={`tel:${siteConfig.contact.phoneClean}`}

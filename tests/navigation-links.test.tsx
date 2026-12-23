@@ -68,8 +68,7 @@ describe('Navbar and Footer navigation links', () => {
     const desktopSupplyChainLink = screen.getByRole('link', { name: 'Supply Chain' });
     expect(desktopSupplyChainLink.getAttribute('href')).toBe('/supply-chain');
 
-    const navbarWhatsapp = screen.getByRole('link', { name: '010 02998498' });
-    expect(navbarWhatsapp.getAttribute('href')).toBe('https://wa.me/201002998498');
+    expect(screen.queryByRole('link', { name: /010 02998498/i })).toBeNull();
 
     const toggleButton = screen.getByRole('button', { name: 'Toggle mobile menu' });
     fireEvent.click(toggleButton);
@@ -114,9 +113,7 @@ describe('Navbar and Footer navigation links', () => {
     expect(screen.getByRole('link', { name: 'Hr@deltachem.com.eg' }).getAttribute('href')).toBe(
       'mailto:Hr@deltachem.com.eg'
     );
-    expect(
-      screen.getByRole('link', { name: /010 02998498/i }).getAttribute('href')
-    ).toBe('https://wa.me/201002998498');
+    expect(screen.queryByRole('link', { name: /010 02998498/i })).toBeNull();
 
     expect(
       screen.getByText(/64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt/i)

@@ -25,11 +25,6 @@ export const siteConfig = {
       { display: '01003875503', tel: '+201003875503' },
       { display: '01210110609', tel: '+201210110609' },
     ],
-    whatsapp: {
-      display: '010 02998498',
-      tel: '+201002998498',
-      url: 'https://wa.me/201002998498',
-    },
     email: 'sales@deltachem.com.eg',
     salesEmail: 'sales@deltachem.com.eg',
     procurementEmails: [
@@ -125,8 +120,6 @@ export const siteConfig = {
     facebook: 'https://www.facebook.com/people/Deltachem/61592757665093/',
     harvestLinkedin: 'https://www.linkedin.com/company/harvest-pharma/',
     harvestFacebook: 'https://www.facebook.com/people/Harvest-pharma/61592903998227/',
-    whatsappPrimary: 'https://wa.me/201002998498',
-    whatsappSecondary: 'https://wa.me/201002998498',
   },
   nav: [
     {

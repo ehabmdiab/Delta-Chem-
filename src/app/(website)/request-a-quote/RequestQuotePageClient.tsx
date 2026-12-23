@@ -1,7 +1,7 @@
 'use client';
 
 import React, { Suspense } from 'react';
-import { FileText, Clock, ShieldCheck, Warehouse, MessageCircle } from 'lucide-react';
+import { FileText, Clock, ShieldCheck, Warehouse } from 'lucide-react';
 import { Container } from '@/components/atoms/Container';
 import { Badge } from '@/components/atoms/Badge';
 import { useSiteConfig } from '@/lib/use-site-config';
@@ -111,20 +111,6 @@ export const RequestQuotePageClient: React.FC<RequestQuotePageClientProps> = ({ 
                       {i === 0 && <span className="text-teal-500">/</span>}
                     </React.Fragment>
                   ))}
-                </div>
-                <div className="pt-1">
-                  <a
-                    href={siteConfig.contact.whatsapp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between rounded-xl bg-emerald-600 px-3.5 py-2 font-mono text-xs font-bold text-white transition hover:bg-emerald-500"
-                  >
-                    <span className="flex items-center gap-1.5">
-                      <MessageCircle className="h-4 w-4" />
-                      <span>{t('WhatsApp:', 'واتساب:')} {siteConfig.contact.whatsapp.display}</span>
-                    </span>
-                    <span>→</span>
-                  </a>
                 </div>
                 <p className="text-xs text-teal-800">
                   <a href={`mailto:${siteConfig.contact.salesEmail}`} className="font-semibold hover:underline">

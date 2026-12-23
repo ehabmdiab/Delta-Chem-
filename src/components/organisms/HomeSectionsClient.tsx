@@ -11,7 +11,7 @@ import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { Button } from '@/components/atoms/Button';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { useLiveContent } from '@/lib/use-live-content';
-import { CheckCircle2, ArrowRight, Award, MessageCircle } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Award } from 'lucide-react';
 
 interface QualityPoint {
   title: string;
@@ -178,21 +178,6 @@ export const HomeSectionsClient: React.FC<{ articles: Article[] }> = ({ articles
                 {t('Request Quotation', 'طلب عرض أسعار')}
               </Button>
             </Link>
-            <a href={siteConfig.contact.whatsapp.url} target="_blank" rel="noopener noreferrer">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-emerald-400/60 bg-emerald-600/20 px-6 font-bold text-white hover:bg-emerald-600"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>
-                  {t(
-                    `WhatsApp: ${siteConfig.contact.whatsapp.display}`,
-                    `واتساب: ${siteConfig.contact.whatsapp.display}`
-                  )}
-                </span>
-              </Button>
-            </a>
             <Link href="/contact">
               <Button
                 variant="outline"

@@ -9,7 +9,6 @@ import {
   Mail,
   Clock,
   ExternalLink,
-  MessageCircle,
   Smartphone,
   Warehouse,
   Briefcase,
@@ -43,8 +42,8 @@ export const ContactPageClient: React.FC = () => {
             eyebrow={t('Direct B2B Contact', 'التواصل المباشر')}
             title={t('Connect with DELTACHEM Cairo', 'تواصل مع شركة دلتا كيم')}
             description={t(
-              'Reach our Cairo Head Office or 10th of Ramadan Headquarters & Warehouse by phone, WhatsApp, or email for raw material quotations and inquiries.',
-              'تواصل مع مكتبنا بالقاهرة أو المقر الرئيسي والمخازن بمدينة العاشر من رمضان عبر الهاتف أو واتساب أو البريد الإلكتروني لطلبات التسعير والاستفسارات.'
+              'Reach our Cairo Head Office or 10th of Ramadan Headquarters & Warehouse by phone or email for raw material quotations and inquiries.',
+              'تواصل مع مكتبنا بالقاهرة أو المقر الرئيسي والمخازن بمدينة العاشر من رمضان عبر الهاتف أو البريد الإلكتروني لطلبات التسعير والاستفسارات.'
             )}
           />
         </Reveal>
@@ -101,14 +100,14 @@ export const ContactPageClient: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Mobiles (Call) & Dedicated WhatsApp */}
+                {/* Mobiles (Call) */}
                 <div className="flex items-start gap-3.5">
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-xs">
-                    <MessageCircle className="h-4 w-4" />
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-xs">
+                    <Smartphone className="h-4 w-4" />
                   </div>
                   <div className="w-full space-y-2.5">
                     <span className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                      {t('Direct Calls & WhatsApp', 'الموبايل وواتساب')}
+                      {t('Direct Calls', 'الموبايل')}
                     </span>
                     <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-white p-2.5 shadow-2xs">
                       <div className="flex flex-wrap items-center gap-3">
@@ -126,27 +125,6 @@ export const ContactPageClient: React.FC = () => {
                       <span className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold text-slate-600">
                         {t('Phone Call', 'اتصال هاتفي')}
                       </span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-300 bg-emerald-50/70 p-2.5 shadow-2xs">
-                      <a
-                        href={SITE_CONFIG.contact.whatsapp.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-sm font-extrabold text-emerald-950 hover:text-emerald-700"
-                      >
-                        <MessageCircle className="h-4 w-4 text-emerald-600" />
-                        <span>{SITE_CONFIG.contact.whatsapp.display}</span>
-                      </a>
-                      <a
-                        href={SITE_CONFIG.contact.whatsapp.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-emerald-500"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        <span>{t('WhatsApp', 'واتساب')}</span>
-                      </a>
                     </div>
                   </div>
                 </div>
