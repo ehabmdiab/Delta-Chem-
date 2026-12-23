@@ -1,7 +1,7 @@
 // Deploy with JWT verification disabled: public visitors submit these forms.
 // BREVO_API_KEY and BREVO_SENDER_EMAIL are Supabase function secrets, never
 // browser environment variables.
-import { PDFArray, PDFDict, PDFDocument, PDFName, PDFObject, PDFStream } from 'npm:@pdfme/pdf-lib@6.2.8';
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFObject, PDFStream } from 'npm:pdf-lib@1.17.1';
 
 const origins = new Set((Deno.env.get('ALLOWED_ORIGINS') ||
   'https://deltachem.com.eg,https://www.deltachem.com.eg,http://localhost:3100,http://127.0.0.1:3100')
