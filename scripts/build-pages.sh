@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Builds the static GitHub Pages export into ./out.
 #
-# The admin CMS (/admin) and API routes (/api) need a Node server, so they are
-# stripped from a throw-away copy of the project - the working tree is never
-# modified. The public website is exported as plain HTML/CSS/JS.
+# A throw-away copy replaces server actions with browser calls to a Supabase
+# Edge Function and uses a browser CMS protected by Supabase Auth and RLS.
 #
 # Usage: NEXT_PUBLIC_BASE_PATH=/Delta-Chem- scripts/build-pages.sh
 set -euo pipefail
@@ -22,42 +21,25 @@ tar -C "$ROOT" \
 # Keep dependencies out of the copy; link them in.
 ln -s "$ROOT/node_modules" "$WORK/node_modules"
 
-rm -rf "$WORK/src/app/admin" "$WORK/src/app/admin-login" "$WORK/src/app/api" "$WORK/tests"
+# Only public Supabase connection values may enter the browser build.
+if [ -f "$ROOT/.env.local" ]; then
+  sed -n '/^NEXT_PUBLIC_SUPABASE_\(URL\|ANON_KEY\)=/p' "$ROOT/.env.local" > "$WORK/.env.production"
+fi
 
-# Static GitHub Pages export does not run Next.js Server Actions; stub the form
-# handlers in the throwaway build copy so static export completes cleanly.
+rm -rf "$WORK/src/app/admin" "$WORK/src/app/api" "$WORK/tests"
+mkdir -p "$WORK/src/app/admin"
+cp "$ROOT/src/static-admin/AdminStaticClient.tsx" "$WORK/src/app/admin/AdminStaticClient.tsx"
+cat <<'EOF' > "$WORK/src/app/admin/page.tsx"
+import AdminStaticClient from './AdminStaticClient';
+export default function AdminPage() { return <AdminStaticClient />; }
+EOF
+
+# Static exports cannot run Next.js Server Actions. Call the hosted email
+# function instead; the Brevo API key stays only in its server-side secrets.
 if [ -f "$WORK/src/app/actions/contact.ts" ]; then
   cat <<'EOF' > "$WORK/src/app/actions/contact.ts"
-import type { ContactInquiryValues } from '@/lib/validation/contact';
-import type { RfqFormValues } from '@/lib/validation/rfq';
-
-export type ActionResult<TExtra extends Record<string, unknown> = Record<string, never>> =
-  | ({ success: true } & TExtra)
-  | { success: false; error: string };
-
-const STATIC_NOTICE =
-  'Online form submission is unavailable on this static preview. Please contact us directly via email or WhatsApp.';
-
-export async function submitRfqAction(
-  _input: RfqFormValues
-): Promise<ActionResult<{ referenceNumber: string }>> {
-  void _input;
-  return { success: false, error: STATIC_NOTICE };
-}
-
-export async function submitContactInquiryAction(
-  _input: ContactInquiryValues
-): Promise<ActionResult<{ referenceNumber: string; department: 'sales' | 'procurement' | 'hr' }>> {
-  void _input;
-  return { success: false, error: STATIC_NOTICE };
-}
-
-export async function submitCareerApplicationAction(
-  _formData: FormData
-): Promise<ActionResult<{ referenceNumber: string }>> {
-  void _formData;
-  return { success: false, error: STATIC_NOTICE };
-}
+export { submitRfqAction, submitContactInquiryAction, submitCareerApplicationAction } from '@/lib/static-inquiry';
+export type { ActionResult } from '@/lib/static-inquiry';
 EOF
 fi
 

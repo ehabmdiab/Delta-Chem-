@@ -21,7 +21,7 @@ import { Reveal } from '@/components/molecules/Reveal';
 import { Button } from '@/components/atoms/Button';
 import { Input } from '@/components/atoms/Input';
 import { Textarea } from '@/components/atoms/Textarea';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { submitCareerApplicationAction } from '@/app/actions/contact';
 import { MAX_CV_BYTES, validatePdfBasic } from '@/lib/validation/pdf';
@@ -36,6 +36,7 @@ interface CareerFormValues {
 }
 
 export const CareersPageClient: React.FC = () => {
+  const siteConfig = useSiteConfig();
   const { t } = useLanguage();
   const [cvInputKey, setCvInputKey] = useState(0);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);

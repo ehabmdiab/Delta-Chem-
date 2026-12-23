@@ -3,13 +3,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { Article } from '@/types';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Reveal } from '@/components/molecules/Reveal';
 import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { Button } from '@/components/atoms/Button';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { useLiveContent } from '@/lib/use-live-content';
 import { CheckCircle2, ArrowRight, Award, MessageCircle } from 'lucide-react';
 
 interface QualityPoint {
@@ -42,6 +43,8 @@ const QUALITY_POINTS: QualityPoint[] = [
 
 export const HomeSectionsClient: React.FC<{ articles: Article[] }> = ({ articles }) => {
   const { t } = useLanguage();
+  const siteConfig = useSiteConfig();
+  articles = useLiveContent('articles', articles).slice(0, 3);
 
   return (
     <>

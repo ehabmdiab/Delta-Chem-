@@ -14,6 +14,7 @@ import { Button } from '@/components/atoms/Button';
 import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { Article } from '@/types';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { useLiveContent } from '@/lib/use-live-content';
 
 const CATEGORY_MAP: Record<string, string> = {
   'Regulatory Affairs': 'الشؤون التنظيمية والرقابية',
@@ -29,10 +30,17 @@ interface ArticleDetailPageClientProps {
 }
 
 export const ArticleDetailPageClient: React.FC<ArticleDetailPageClientProps> = ({
-  article,
-  relatedArticles,
+  article: initialArticle,
+  relatedArticles: initialRelatedArticles,
 }) => {
   const { t, locale } = useLanguage();
+  const liveArticles = useLiveContent('articles', [initialArticle, ...initialRelatedArticles]);
+  const current = liveArticles.find((item) => item.slug === initialArticle.slug);
+  if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true' && !current) {
+    return <p className="p-12 text-center">Article not found.</p>;
+  }
+  const article = current || initialArticle;
+  const relatedArticles = liveArticles.filter((item) => item.id !== article.id).slice(0, 3);
 
   const title = locale === 'ar' && article.title_ar ? article.title_ar : article.title;
   const excerpt = locale === 'ar' && article.excerpt_ar ? article.excerpt_ar : article.excerpt;

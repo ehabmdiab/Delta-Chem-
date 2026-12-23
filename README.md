@@ -26,24 +26,15 @@ npx tsc --noEmit
 pnpm lint
 ```
 
-## GitHub Pages Deployment
+## Static hosting
 
 The public website is statically exported and configured for deployment on GitHub Pages at:
 **[https://ehabmdiab.github.io/Delta-Chem-/](https://ehabmdiab.github.io/Delta-Chem-/)**
 
-### Automated Deployment (GitHub Actions)
-
-A workflow at `.github/workflows/deploy.yml` automatically builds and deploys the static export to GitHub Pages on every push to `master`.
-
-To enable on GitHub:
-1. Go to repository **Settings** > **Pages**.
-2. Under **Build and deployment** > **Source**, choose **GitHub Actions** (or **Deploy from a branch** -> `gh-pages`).
-
-### Local Static Export Build
+### Local static export build
 
 ```bash
 NEXT_PUBLIC_BASE_PATH=/Delta-Chem- ./scripts/build-pages.sh
 ```
 
-> **Note on Static Hosting vs Full Server**:
-> GitHub Pages serves the complete public website including the catalog, divisions, responsive layouts, bilingual switcher, and animated preloader. Full server-side features like the authenticated Admin CMS (`/admin`) and dynamic email notifications (`/api/rfq`) require a Node.js/Vercel server with database credentials.
+For the client FTP document root, use `NEXT_PUBLIC_BASE_PATH='' NEXT_PUBLIC_SITE_URL='https://deltachem.com.eg' ./scripts/build-pages.sh`, then upload the contents of `out/` after backing up the existing files. The static site includes `/admin`, `/admin-login`, and working form clients. Admin writes use Supabase Auth and RLS; email submissions use a Supabase Edge Function with the Brevo key stored as a function secret. Apply the migration and deploy the function in [Supabase setup](supabase/README.md) before publishing. The static export never contains the service role or Brevo key.

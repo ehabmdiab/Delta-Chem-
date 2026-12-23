@@ -1,21 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import { PRELOADER_BOOT_SCRIPT } from "@/lib/preloader";
 
-const latinFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const latinFont = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
   variable: "--font-latin",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
 });
 
-const arabicFont = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
+const arabicFont = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-sans-arabic-regular.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-sans-arabic-medium.woff2", weight: "500" },
+    { path: "./fonts/ibm-plex-sans-arabic-semibold.woff2", weight: "600" },
+    { path: "./fonts/ibm-plex-sans-arabic-bold.woff2", weight: "700" },
+  ],
   variable: "--font-arabic",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import {
   MapPin,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 export const Footer: React.FC = () => {
+  const siteConfig = useSiteConfig();
   const { t } = useLanguage();
 
   return (

@@ -4,11 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/atoms/Button';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { ShieldCheck, ThermometerSnowflake, Truck, ExternalLink } from 'lucide-react';
 
 export const HarvestPharmaBanner: React.FC = () => {
+  const siteConfig = useSiteConfig();
   const { t } = useLanguage();
 
   return (

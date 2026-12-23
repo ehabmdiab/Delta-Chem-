@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef, useState, useEffect } from 'react';
+import React, { useCallback, useRef, useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '@/types';
@@ -9,9 +9,12 @@ import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Button } from '@/components/atoms/Button';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { useLiveContent } from '@/lib/use-live-content';
 
-export const FeaturedProductsRail: React.FC<{ products: Product[] }> = ({ products }) => {
+export const FeaturedProductsRail: React.FC<{ products: Product[] }> = ({ products: initialProducts }) => {
   const { t } = useLanguage();
+  const allProducts = useLiveContent('products', initialProducts);
+  const products = useMemo(() => allProducts.filter((product) => product.is_featured).slice(0, 8), [allProducts]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -27,7 +30,7 @@ export const FeaturedProductsRail: React.FC<{ products: Product[] }> = ({ produc
       Math.max(0, Math.round(scrollPos / cardWidth))
     );
     setCurrentIndex(idx);
-  }, [products.length]);
+  }, [products]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -57,7 +60,7 @@ export const FeaturedProductsRail: React.FC<{ products: Product[] }> = ({ produc
       setCurrentIndex(targetIdx);
       el.scrollTo({ left: (isRtl ? -1 : 1) * targetIdx * step, behavior: 'smooth' });
     },
-    [currentIndex, products.length]
+    [currentIndex, products]
   );
 
   return (

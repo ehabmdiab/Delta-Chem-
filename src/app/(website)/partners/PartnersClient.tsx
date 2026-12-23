@@ -15,8 +15,9 @@ import { SectionShell } from '@/components/molecules/SectionShell';
 import { SectionHeader } from '@/components/molecules/SectionHeader';
 import { Reveal } from '@/components/molecules/Reveal';
 import { useLanguage } from '@/components/providers/LanguageContext';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { Supplier } from '@/types';
+import { useLiveContent } from '@/lib/use-live-content';
 
 interface PartnersClientProps {
   suppliers: Supplier[];
@@ -24,6 +25,8 @@ interface PartnersClientProps {
 
 export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => {
   const { t, locale } = useLanguage();
+  const siteConfig = useSiteConfig();
+  suppliers = useLiveContent('suppliers', suppliers);
 
   return (
     <>

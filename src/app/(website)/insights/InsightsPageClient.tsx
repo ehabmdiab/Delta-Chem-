@@ -8,6 +8,7 @@ import { Badge } from '@/components/atoms/Badge';
 import { ArticleCard } from '@/components/molecules/ArticleCard';
 import { Article } from '@/types';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { useLiveContent } from '@/lib/use-live-content';
 
 interface InsightsPageClientProps {
   articles: Article[];
@@ -15,6 +16,7 @@ interface InsightsPageClientProps {
 
 export const InsightsPageClient: React.FC<InsightsPageClientProps> = ({ articles }) => {
   const { t } = useLanguage();
+  articles = useLiveContent('articles', articles);
 
   return (
     <div className="bg-white">

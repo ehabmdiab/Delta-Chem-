@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { sitePath } from '@/lib/base-path';
 
 export default function AdminLogin() {
   const [error, setError] = useState('');
@@ -13,7 +14,7 @@ export default function AdminLogin() {
       email: String(form.get('email') || ''), password: String(form.get('password') || ''),
     });
     if (authError) { setError(authError.message); setBusy(false); return; }
-    window.location.assign('/admin');
+    window.location.assign(sitePath('/admin/'));
   }
   return <main className="min-h-screen bg-slate-950 p-8 text-white flex items-center justify-center">
     <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl bg-slate-900 p-8">

@@ -4,16 +4,19 @@ import React, { Suspense } from 'react';
 import { FileText, Clock, ShieldCheck, Warehouse, MessageCircle } from 'lucide-react';
 import { Container } from '@/components/atoms/Container';
 import { Badge } from '@/components/atoms/Badge';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { RequestQuoteClient } from './RequestQuoteClient';
 import { Product } from '@/types';
+import { useLiveContent } from '@/lib/use-live-content';
 
 interface RequestQuotePageClientProps {
   products: Product[];
 }
 
 export const RequestQuotePageClient: React.FC<RequestQuotePageClientProps> = ({ products }) => {
+  const siteConfig = useSiteConfig();
+  products = useLiveContent('products', products);
   const { t } = useLanguage();
 
   return (

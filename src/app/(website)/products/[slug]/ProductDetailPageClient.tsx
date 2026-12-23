@@ -9,9 +9,16 @@ import { ProductDetailClient } from './ProductDetailClient';
 import { FileText, Warehouse, ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
+import { useLiveContent } from '@/lib/use-live-content';
 
-export const ProductDetailPageClient: React.FC<{ product: Product }> = ({ product }) => {
+export const ProductDetailPageClient: React.FC<{ product: Product }> = ({ product: initialProduct }) => {
   const { t, locale } = useLanguage();
+  const liveProducts = useLiveContent('products', [initialProduct]);
+  const current = liveProducts.find((item) => item.slug === initialProduct.slug);
+  if (process.env.NEXT_PUBLIC_STATIC_SITE === 'true' && !current) {
+    return <p className="p-12 text-center">Product not found.</p>;
+  }
+  const product = current || initialProduct;
 
   const displayName = locale === 'ar' && product.name_ar ? product.name_ar : product.name;
   const secondaryName = locale === 'ar' ? product.name : product.name_ar;

@@ -4,6 +4,7 @@ import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ProductFilterPanel } from '@/components/organisms/ProductFilterPanel';
 import type { Category, Product } from '@/types';
+import { useLiveContent } from '@/lib/use-live-content';
 
 interface ProductsCatalogClientProps {
   products: Product[];
@@ -33,13 +34,15 @@ function CatalogWithQuery({ products, categories }: ProductsCatalogClientProps) 
 }
 
 export function ProductsCatalogClient(props: ProductsCatalogClientProps) {
+  const products = useLiveContent('products', props.products);
+  const categories = useLiveContent('categories', props.categories);
   return (
     <Suspense
       fallback={
-        <ProductFilterPanel initialProducts={props.products} categories={props.categories} />
+        <ProductFilterPanel initialProducts={products} categories={categories} />
       }
     >
-      <CatalogWithQuery {...props} />
+      <CatalogWithQuery products={products} categories={categories} />
     </Suspense>
   );
 }

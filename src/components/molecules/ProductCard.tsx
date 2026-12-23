@@ -9,6 +9,7 @@ import { RfqModal } from '@/components/molecules/RfqModal';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { productHref } from '@/lib/content-links';
 
 export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
   const { t } = useLanguage();
@@ -34,7 +35,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
 
           {/* Product Title */}
           <h3 className="mb-2 text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-teal-700 sm:text-xl">
-            <Link href={`/products/${product.slug}`} className="hover:underline">
+            <Link href={productHref(product.slug)} className="hover:underline">
               {t(product.name, product.name_ar)}
             </Link>
           </h3>
@@ -96,7 +97,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
             {t('Request RFQ', 'طلب تسعير')}
           </Button>
           <Link
-            href={`/products/${product.slug}`}
+            href={productHref(product.slug)}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 p-2.5 text-slate-700 transition hover:bg-slate-50 hover:text-teal-700 active:scale-95"
             title={t('View Specifications', 'عرض المواصفات')}
           >

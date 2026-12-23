@@ -6,6 +6,7 @@ import { Article } from '@/types';
 import { Badge } from '@/components/atoms/Badge';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { Calendar, User, ArrowRight } from 'lucide-react';
+import { articleHref } from '@/lib/content-links';
 
 const CATEGORY_MAP: Record<string, string> = {
   Regulatory: 'شؤون تنظيمية ورقابية',
@@ -48,7 +49,7 @@ export const ArticleCard: React.FC<{ article: Article }> = ({ article }) => {
         </div>
 
         <h3 className="mb-2.5 text-lg font-bold text-slate-900 transition-colors group-hover:text-teal-700">
-          <Link href={`/insights/${article.slug}`}>{t(article.title, article.title_ar)}</Link>
+          <Link href={articleHref(article.slug)}>{t(article.title, article.title_ar)}</Link>
         </h3>
 
         <p className="mb-4 line-clamp-3 text-xs leading-relaxed text-slate-600">
@@ -62,7 +63,7 @@ export const ArticleCard: React.FC<{ article: Article }> = ({ article }) => {
           <span className="font-medium text-slate-700">{localizedAuthor}</span>
         </div>
         <Link
-          href={`/insights/${article.slug}`}
+          href={articleHref(article.slug)}
           className="inline-flex items-center gap-1 font-semibold text-teal-700 transition group-hover:text-teal-800 active:scale-95"
         >
           <span>{t('Read Article', 'قراءة المقال')}</span>

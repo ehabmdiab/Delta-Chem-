@@ -9,6 +9,7 @@ import { Button } from '@/components/atoms/Button';
 import { ProductFilterPanel } from '@/components/organisms/ProductFilterPanel';
 import { ChevronRight } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
+import { useLiveContent } from '@/lib/use-live-content';
 
 interface DivisionPageClientProps {
   category: Category;
@@ -39,10 +40,14 @@ const DivisionCatalogWithQuery: React.FC<DivisionCatalogProps> = ({ category, pr
 };
 
 export const DivisionPageClient: React.FC<DivisionPageClientProps> = ({
-  category,
-  products,
+  category: initialCategory,
+  products: initialProducts,
 }) => {
   const { t, locale } = useLanguage();
+  const liveCategories = useLiveContent('categories', [initialCategory]);
+  const liveProducts = useLiveContent('products', initialProducts);
+  const category = liveCategories.find((item) => item.id === initialCategory.id) || initialCategory;
+  const products = liveProducts.filter((item) => item.category_id === category.id);
 
   const displayName = locale === 'ar' && category.name_ar ? category.name_ar : category.name;
   const secondaryName = locale === 'ar' ? category.name : category.name_ar;

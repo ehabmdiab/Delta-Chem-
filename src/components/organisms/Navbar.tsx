@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { Button } from '@/components/atoms/Button';
 import { LanguageSwitcher } from '@/components/molecules/LanguageSwitcher';
 import { RfqModal } from '@/components/molecules/RfqModal';
@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
+  const siteConfig = useSiteConfig();
   const pathname = usePathname();
   const { t } = useLanguage();
   const reduceMotion = useReducedMotion();

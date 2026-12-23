@@ -4,11 +4,12 @@ import React, { useState } from 'react';
 import { Product } from '@/types';
 import { Button } from '@/components/atoms/Button';
 import { RfqModal } from '@/components/molecules/RfqModal';
-import { siteConfig } from '@/config/site';
+import { useSiteConfig } from '@/lib/use-site-config';
 import { Phone, FileQuestion, MessageCircle } from 'lucide-react';
 import { useLanguage } from '@/components/providers/LanguageContext';
 
 export const ProductDetailClient: React.FC<{ product: Product }> = ({ product }) => {
+  const siteConfig = useSiteConfig();
   const { t, locale } = useLanguage();
   const [isRfqOpen, setIsRfqOpen] = useState(false);
 

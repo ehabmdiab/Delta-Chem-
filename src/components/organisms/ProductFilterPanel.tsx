@@ -12,6 +12,7 @@ import { RfqModal } from '@/components/molecules/RfqModal';
 import { useLanguage } from '@/components/providers/LanguageContext';
 import { GROUP_LABELS_AR } from '@/lib/data/catalog-products';
 import { SPRING_SNAPPY, CROSSFADE_REDUCED } from '@/lib/motion';
+import { productHref } from '@/lib/content-links';
 import {
   Search,
   RotateCcw,
@@ -388,7 +389,7 @@ export const ProductFilterPanel: React.FC<ProductFilterPanelProps> = ({
                   <tr key={product.id} className="transition-colors hover:bg-teal-50/50">
                     <td className="px-5 py-3.5">
                       <Link
-                        href={`/products/${product.slug}`}
+                        href={productHref(product.slug)}
                         className="font-bold text-slate-900 hover:text-teal-700 hover:underline"
                       >
                         {locale === 'ar' && product.name_ar ? product.name_ar : product.name}
