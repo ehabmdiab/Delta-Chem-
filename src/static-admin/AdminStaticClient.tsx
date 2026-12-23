@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { sitePath } from '@/lib/base-path';
 
 type Row = Record<string, unknown> & { id: string };
-type Table = 'products' | 'categories' | 'suppliers' | 'articles' | 'pages' | 'site_settings';
+type Table = 'products' | 'categories' | 'suppliers' | 'articles' | 'site_settings';
 type Field = { key: string; label: string; required?: boolean; kind?: 'long' | 'boolean' | 'number' | 'json' | 'category' | 'supplier' };
 const tables: Record<Table, { title: string; fields: Field[] }> = {
   products: { title: 'Products', fields: [
@@ -39,13 +39,6 @@ const tables: Record<Table, { title: string; fields: Field[] }> = {
     { key: 'excerpt_ar', label: 'Excerpt (Arabic)', kind: 'long' }, { key: 'body', label: 'Body (English)', kind: 'long', required: true },
     { key: 'body_ar', label: 'Body (Arabic)', kind: 'long' }, { key: 'featured_image', label: 'Image URL' },
     { key: 'author', label: 'Author' }, { key: 'category', label: 'Category' },
-    { key: 'is_published', label: 'Published', kind: 'boolean' }, { key: 'seo_title', label: 'SEO title' },
-    { key: 'seo_description', label: 'SEO description', kind: 'long' },
-  ] },
-  pages: { title: 'Pages', fields: [
-    { key: 'slug', label: 'URL slug', required: true }, { key: 'title', label: 'Title (English)', required: true },
-    { key: 'title_ar', label: 'Title (Arabic)' }, { key: 'content', label: 'Content (JSON)', kind: 'json', required: true },
-    { key: 'content_ar', label: 'Arabic content (JSON)', kind: 'json' },
     { key: 'is_published', label: 'Published', kind: 'boolean' }, { key: 'seo_title', label: 'SEO title' },
     { key: 'seo_description', label: 'SEO description', kind: 'long' },
   ] },

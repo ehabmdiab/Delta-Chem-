@@ -33,6 +33,11 @@ cat <<'EOF' > "$WORK/src/app/admin/page.tsx"
 import AdminStaticClient from './AdminStaticClient';
 export default function AdminPage() { return <AdminStaticClient />; }
 EOF
+mkdir -p "$WORK/src/app/content-manager"
+cat <<'EOF' > "$WORK/src/app/content-manager/page.tsx"
+import AdminStaticClient from '../admin/AdminStaticClient';
+export default function ContentManagerPage() { return <AdminStaticClient />; }
+EOF
 
 # Static exports cannot run Next.js Server Actions. Call the hosted email
 # function instead; the Brevo API key stays only in its server-side secrets.

@@ -115,6 +115,7 @@ export const IndustriesClient: React.FC = () => {
       >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
+            as="h1"
             onDark
             align="center"
             eyebrow={t('Four Industrial Sectors', 'القطاعات الأربعة الرئيسية')}

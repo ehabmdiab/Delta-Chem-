@@ -14,6 +14,10 @@ import {
 export const metadata = {
   title: 'DELTACHEM Portal CMS | Administration',
   description: 'Enterprise Content Management & B2B Inquiry Operations for DELTACHEM',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AdminLayout({

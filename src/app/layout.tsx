@@ -4,6 +4,8 @@ import Script from "next/script";
 import "./globals.css";
 import { PRELOADER_BOOT_SCRIPT } from "@/lib/preloader";
 
+import { CANONICAL_ORIGIN, DEFAULT_OG_IMAGE, IS_INDEXABLE_BUILD } from "@/lib/seo";
+
 const latinFont = localFont({
   src: "./fonts/plus-jakarta-sans.woff2",
   variable: "--font-latin",
@@ -23,9 +25,55 @@ const arabicFont = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "DELTACHEM | Pharmaceutical, Veterinary, Cosmetic & Nutraceutical Raw Materials",
+  metadataBase: new URL(CANONICAL_ORIGIN),
+  title: {
+    default: "DELTACHEM | Pharma, Vet, Cosmetic & Nutraceutical Raw Materials",
+    template: "%s",
+  },
   description:
-    "Authorized importer and distributor of human pharmaceutical, veterinary, cosmetic, and nutraceutical raw materials in Egypt and MENA.",
+    "Authorized importer and distributor of certified human pharmaceutical, veterinary, cosmetic, and nutraceutical raw materials in Egypt and MENA.",
+  applicationName: "DELTACHEM",
+  authors: [{ name: "DELTACHEM" }],
+  creator: "DELTACHEM",
+  publisher: "DELTACHEM Company for Pharmaceutical & Life Science Ingredients",
+  alternates: {
+    canonical: `${CANONICAL_ORIGIN}/`,
+  },
+  robots: IS_INDEXABLE_BUILD
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : {
+        index: false,
+        follow: false,
+        noarchive: true,
+        nosnippet: true,
+      },
+  openGraph: {
+    title: "DELTACHEM | Pharma, Vet, Cosmetic & Nutraceutical Raw Materials",
+    description:
+      "Authorized importer and distributor of certified human pharmaceutical, veterinary, cosmetic, and nutraceutical raw materials in Egypt and MENA.",
+    url: `${CANONICAL_ORIGIN}/`,
+    siteName: "DELTACHEM",
+    locale: "en_US",
+    type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DELTACHEM | Pharma, Vet, Cosmetic & Nutraceutical Raw Materials",
+    description:
+      "Authorized importer and distributor of certified human pharmaceutical, veterinary, cosmetic, and nutraceutical raw materials in Egypt and MENA.",
+    images: [DEFAULT_OG_IMAGE.url],
+  },
 };
 
 export const viewport: Viewport = {

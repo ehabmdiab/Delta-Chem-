@@ -1,6 +1,13 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { dataStore } from '@/lib/data/store';
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  safeJsonLd,
+  truncateAtWord,
+} from '@/lib/seo';
 import { ArticleDetailPageClient } from './ArticleDetailPageClient';
 
 interface ArticlePageProps {
@@ -17,15 +24,33 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const article = await dataStore.getArticleBySlug(slug);
 
   if (!article) {
-    return {
+    return buildPageMetadata({
       title: 'Article Not Found | DELTACHEM',
-    };
+      description: 'The requested technical article could not be found.',
+      path: `/insights/${slug}`,
+      noIndex: true,
+    });
   }
 
-  return {
-    title: `${article.seo_title || article.title} | DELTACHEM Insights`,
-    description: article.seo_description || article.excerpt,
-  };
+  const baseTitle = article.seo_title || article.title;
+  const title =
+    baseTitle.length <= 48 ? `${baseTitle} | DELTACHEM` : truncateAtWord(baseTitle, 64);
+  const description = truncateAtWord(
+    article.seo_description || article.excerpt || article.title,
+    160
+  );
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/insights/${article.slug}`,
+    type: 'article',
+    publishedTime: article.published_at || article.created_at,
+    modifiedTime: article.updated_at || article.published_at || article.created_at,
+    ...(article.featured_image
+      ? { image: { url: article.featured_image, alt: article.title } }
+      : {}),
+  });
 }
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
@@ -38,6 +63,23 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   const allArticles = await dataStore.getArticles();
   const relatedArticles = allArticles.filter((a) => a.id !== article.id).slice(0, 2);
+  const breadcrumb = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Insights', path: '/insights' },
+    { name: article.title, path: `/insights/${article.slug}` },
+  ]);
 
-  return <ArticleDetailPageClient article={article} relatedArticles={relatedArticles} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(buildArticleJsonLd(article)) }}
+      />
+      <ArticleDetailPageClient article={article} relatedArticles={relatedArticles} />
+    </>
+  );
 }

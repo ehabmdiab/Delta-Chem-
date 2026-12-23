@@ -156,6 +156,7 @@ export const CareersPageClient: React.FC = () => {
       <SectionShell label={t('Careers', 'الوظائف')} tone="forest" image="/images/deltachem-supply-logistics.jpg">
         <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
           <SectionHeader
+            as="h1"
             onDark
             align="center"
             eyebrow={t('Work with Us', 'انضم إلى فريق دلتا كيم')}

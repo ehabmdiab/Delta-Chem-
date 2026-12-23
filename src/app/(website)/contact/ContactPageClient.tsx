@@ -37,6 +37,7 @@ export const ContactPageClient: React.FC = () => {
       >
         <Reveal className="mx-auto max-w-3xl space-y-5 text-center">
           <SectionHeader
+            as="h1"
             onDark
             align="center"
             eyebrow={t('Direct B2B Contact', 'التواصل المباشر')}

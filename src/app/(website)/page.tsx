@@ -1,5 +1,7 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { dataStore } from '@/lib/data/store';
+import { buildPageMetadata } from '@/lib/seo';
 import { HeroCarousel } from '@/components/organisms/HeroCarousel';
 import { HomeAbout } from '@/components/organisms/HomeAbout';
 import { ArshineProductCarousel } from '@/components/organisms/ArshineProductCarousel';
@@ -8,6 +10,13 @@ import { CommercialModelSwitcher } from '@/components/organisms/CommercialModelS
 import { WarehouseTelemetryCard } from '@/components/organisms/WarehouseTelemetryCard';
 import { FloatingQuickBar } from '@/components/molecules/FloatingQuickBar';
 import { HomeSectionsClient } from '@/components/organisms/HomeSectionsClient';
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'DELTACHEM | Pharma, Vet, Cosmetic & Nutraceutical Raw Materials',
+  description:
+    'Authorized importer and distributor of certified human pharmaceutical, veterinary, cosmetic, and nutraceutical raw materials in Egypt and MENA.',
+  path: '/',
+});
 
 export default async function HomePage() {
   const { products: featuredProducts } = await dataStore.getProducts({

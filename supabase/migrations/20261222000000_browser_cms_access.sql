@@ -8,17 +8,17 @@ GRANT SELECT ON TABLE public.profiles TO authenticated;
 
 REVOKE ALL ON TABLE
   public.categories, public.suppliers, public.products,
-  public.articles, public.pages, public.site_settings
+  public.articles, public.site_settings
 FROM anon, authenticated;
 
 GRANT SELECT ON TABLE
   public.categories, public.suppliers, public.products,
-  public.articles, public.pages, public.site_settings
+  public.articles, public.site_settings
 TO anon;
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   public.categories, public.suppliers, public.products,
-  public.articles, public.pages, public.site_settings
+  public.articles, public.site_settings
 TO authenticated;
 
 -- RFQs are delivered by email only. Remove the legacy browser write path.

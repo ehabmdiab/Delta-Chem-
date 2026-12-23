@@ -40,6 +40,7 @@ export const PartnersClient: React.FC<PartnersClientProps> = ({ suppliers }) => 
       >
         <Reveal className="mx-auto max-w-3xl space-y-6 text-center">
           <SectionHeader
+            as="h1"
             onDark
             align="center"
             eyebrow={t('International Partners', 'شبكة الشركاء العالميين')}
