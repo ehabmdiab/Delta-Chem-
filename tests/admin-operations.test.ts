@@ -94,7 +94,7 @@ describe('Admin Operations & Store Management', () => {
   it('should update and retrieve site settings', async () => {
     const settings = await dataStore.getSiteSettings();
     const originalTelephone = settings.company_info.telephone;
-    expect(originalTelephone).toBe('0226988187 / 0226988217');
+    expect(originalTelephone).toBe('055 4334141 / 055 4334142');
 
     const updated = await dataStore.updateSiteSettings({
       company_info: {

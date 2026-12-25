@@ -12,8 +12,8 @@ describe('Bilingual Localization & Official Contact Coverage', () => {
     expect(SITE_CONFIG.contact.address).toContain('64 Abdel Aziz Hegazy');
     expect(SITE_CONFIG.contact.address_ar).toContain('٦٤ شارع عبد العزيز حجازي');
     expect(SITE_CONFIG.contact.landlines.map((l) => l.display)).toEqual([
-      '0226988187',
-      '0226988217',
+      '055 4334141',
+      '055 4334142',
     ]);
     expect(SITE_CONFIG.contact.mobiles.map((m) => m.display)).toEqual([
       '01003875503',

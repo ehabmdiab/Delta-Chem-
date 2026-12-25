@@ -172,7 +172,7 @@ export const INITIAL_SITE_SETTINGS: SiteSettings = {
     tagline: 'From Quality to Excellence',
     founder_ceo: 'Dr. Abdelhamid Aboelala',
     headquarters_address: '64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt',
-    telephone: '0226988187 / 0226988217',
+    telephone: '055 4334141 / 055 4334142',
     email: 'sales@deltachem.com.eg',
     working_hours: 'Sunday - Thursday: 9:00 AM - 5:00 PM (Cairo Time)',
     warehouse_partner: 'Harvest Pharma Warehousing & Logistics',

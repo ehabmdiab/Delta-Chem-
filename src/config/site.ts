@@ -13,13 +13,13 @@ export const siteConfig = {
       'https://maps.google.com/maps?q=64+Abdel+Aziz+Hegazy+Street,+El+Togarieen,+Gesr+El-Suez,+Cairo,+Egypt&t=&z=16&ie=UTF8&iwloc=&output=embed',
     mapsDirectUrl:
       'https://www.google.com/maps/search/?api=1&query=64+Abdel+Aziz+Hegazy+Street,+El+Togarieen,+Gesr+El-Suez,+Cairo,+Egypt',
-    phone: '0226988187',
-    phoneClean: '+20226988187',
-    phoneSecondary: '0226988217',
-    phoneSecondaryClean: '+20226988217',
+    phone: '055 4334141',
+    phoneClean: '+2055 4334141',
+    phoneSecondary: '055 4334142',
+    phoneSecondaryClean: '+2055 4334142',
     landlines: [
-      { display: '0226988187', tel: '+20226988187' },
-      { display: '0226988217', tel: '+20226988217' },
+      { display: '055 4334141', tel: '+2055 4334141' },
+      { display: '055 4334142', tel: '+2055 4334142' },
     ],
     mobiles: [
       { display: '01003875503', tel: '+201003875503' },
@@ -86,8 +86,8 @@ export const siteConfig = {
         address: '64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt',
         address_ar: '٦٤ شارع عبد العزيز حجازي، التجاريين، جسر السويس، القاهرة، مصر',
         landlines: [
-          { display: '0226988187', tel: '+20226988187' },
-          { display: '0226988217', tel: '+20226988217' },
+          { display: '055 4334141', tel: '+2055 4334141' },
+          { display: '055 4334142', tel: '+2055 4334142' },
         ],
         mapsEmbedUrl:
           'https://maps.google.com/maps?q=64+Abdel+Aziz+Hegazy+Street,+El+Togarieen,+Gesr+El-Suez,+Cairo,+Egypt&t=&z=16&ie=UTF8&iwloc=&output=embed',

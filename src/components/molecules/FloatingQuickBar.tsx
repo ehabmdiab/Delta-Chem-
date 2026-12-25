@@ -53,7 +53,7 @@ export const FloatingQuickBar: React.FC = () => {
             {/* Direct Landline Call Button */}
             <a
               href={`tel:${siteConfig.contact.phoneClean}`}
-              title={t('Call Landline (0226988187)', 'اتصل بالأرضي (0226988187)')}
+              title={t('Call Landline (055 4334141)', 'اتصل بالأرضي (055 4334141)')}
               className="flex cursor-pointer items-center justify-center rounded-full border border-slate-700 bg-slate-900 p-3 text-teal-400 shadow-xl transition-transform hover:scale-[1.05] hover:bg-slate-800 hover:text-white active:scale-95"
             >
               <Phone className="h-4 w-4" />

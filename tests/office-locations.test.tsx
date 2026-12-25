@@ -89,8 +89,8 @@ describe('Office Locations & Maps Coverage', () => {
       screen.getAllByText(/Block 3L06, Al Tajamouat Industrial Park/i).length
     ).toBeGreaterThanOrEqual(2);
 
-    expect(screen.getAllByRole('link', { name: '0226988187' }).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByRole('link', { name: '0226988217' }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByRole('link', { name: '055 4334141' }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByRole('link', { name: '055 4334142' }).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByRole('link', { name: '055 4334141' }).length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByRole('link', { name: '055 4334142' }).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole('link', { name: 'sales@deltachem.com.eg' })).toBeTruthy();
@@ -130,7 +130,7 @@ describe('Office Locations & Maps Coverage', () => {
     expect(
       screen.getByText(/64 Abdel Aziz Hegazy Street, El Togarieen, Gesr El-Suez, Cairo, Egypt/i)
     ).toBeTruthy();
-    expect(screen.getByText(/0226988187 \/ 0226988217/)).toBeTruthy();
+    expect(screen.getAllByText(/055 4334141 \/ 055 4334142/).length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText(/01003875503 \/ 01210110609/)).toBeTruthy();
     expect(screen.getByText('sales@deltachem.com.eg')).toBeTruthy();
 
@@ -138,7 +138,7 @@ describe('Office Locations & Maps Coverage', () => {
     expect(
       screen.getByText(/Block 3L06, Al Tajamouat Industrial Park/i)
     ).toBeTruthy();
-    expect(screen.getByText(/055 4334141 \/ 055 4334142/)).toBeTruthy();
+    expect(screen.getAllByText(/055 4334141 \/ 055 4334142/).length).toBeGreaterThanOrEqual(2);
   });
 
   it('dispatches RFQ notification cleanly via Brevo when configured', async () => {

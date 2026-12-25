@@ -5,7 +5,7 @@ import { ContactPageClient } from './ContactPageClient';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact DELTACHEM | Cairo Office & 10th of Ramadan HQ',
   description:
-    'Contact DELTACHEM: 64 Abdel Aziz Hegazy St, Cairo (0226988187) & HQ/Warehouse Block 3L06, Al Tajamouat Industrial Park, 10th of Ramadan (055 4334141).',
+    'Contact DELTACHEM: 64 Abdel Aziz Hegazy St, Cairo (055 4334141) & HQ/Warehouse Block 3L06, Al Tajamouat Industrial Park, 10th of Ramadan (055 4334141).',
   path: '/contact',
 });
 
