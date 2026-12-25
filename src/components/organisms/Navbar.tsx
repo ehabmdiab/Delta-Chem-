@@ -335,17 +335,6 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <Link
-              href="/industries"
-              className={`rounded-lg px-3 py-2 text-sm font-medium transition active:scale-[0.97] ${
-                pathname === '/industries'
-                  ? 'bg-teal-600/10 font-semibold text-teal-700'
-                  : 'text-slate-700 hover:bg-slate-900/5 hover:text-slate-900'
-              }`}
-            >
-              {t('Sectors', 'القطاعات')}
-            </Link>
-
-            <Link
               href="/insights"
               className={`rounded-lg px-3 py-2 text-sm font-medium transition active:scale-[0.97] ${
                 pathname.startsWith('/insights')
@@ -470,13 +459,6 @@ export const Navbar: React.FC = () => {
                 className="block rounded-lg px-3 py-2 text-base font-medium text-slate-700 hover:bg-white/70"
               >
                 {t('Supply Chain', 'سلاسل الإمداد')}
-              </Link>
-              <Link
-                href="/industries"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block rounded-lg px-3 py-2 text-base font-medium text-slate-700 hover:bg-white/70"
-              >
-                {t('Industries & Sectors', 'القطاعات الصناعية')}
               </Link>
               <Link
                 href="/partners"

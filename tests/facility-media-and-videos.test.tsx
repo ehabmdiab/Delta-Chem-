@@ -18,7 +18,6 @@ import { ContactPageClient } from '@/app/(website)/contact/ContactPageClient';
 import { QualityClient } from '@/app/(website)/quality-regulatory/QualityClient';
 import { ServicesClient } from '@/app/(website)/services/ServicesClient';
 import { PartnersClient } from '@/app/(website)/partners/PartnersClient';
-import { IndustriesClient } from '@/app/(website)/industries/IndustriesClient';
 import { InsightsPageClient } from '@/app/(website)/insights/InsightsPageClient';
 import { RequestQuotePageClient } from '@/app/(website)/request-a-quote/RequestQuotePageClient';
 import {
@@ -211,7 +210,6 @@ describe('Real DELTACHEM & Harvest Building Media & Autoplay Background Videos',
       <QualityClient key="quality" />,
       <ServicesClient key="services" />,
       <PartnersClient key="partners" suppliers={INITIAL_SUPPLIERS} />,
-      <IndustriesClient key="industries" />,
       <InsightsPageClient key="insights" articles={INITIAL_ARTICLES.slice(0, 3)} />,
       <RequestQuotePageClient key="rfq" products={INITIAL_PRODUCTS.slice(0, 4)} />,
     ];
@@ -234,7 +232,6 @@ describe('Real DELTACHEM & Harvest Building Media & Autoplay Background Videos',
       { element: <QualityClient />, labels: ['Governance', 'Dossiers'] },
       { element: <ServicesClient />, labels: ['Models'] },
       { element: <PartnersClient suppliers={INITIAL_SUPPLIERS} />, labels: ['Advantages'] },
-      { element: <IndustriesClient />, labels: ['Human', 'Veterinary', 'Nutraceuticals'] },
     ];
 
     for (const { element, labels } of coloredOnlySectionViews) {
@@ -361,15 +358,6 @@ describe('Real DELTACHEM & Harvest Building Media & Autoplay Background Videos',
     ).toBe('/images/deltachem-global-shipping.jpg');
     u5();
 
-    const { container: industriesPage, unmount: u6 } = render(<IndustriesClient />);
-    expect(collectBackgroundVideoSources(industriesPage)).toEqual([
-      '/videos/harvest-storage-conditions.mp4',
-    ]);
-    expect(
-      industriesPage.querySelector('section[data-snap-label="Cosmetics"] img')?.getAttribute('src')
-    ).toBe('/images/deltachem-formulations.jpg');
-    u6();
-
     const { container: contactPage } = render(<ContactPageClient />);
     expect(collectBackgroundVideoSources(contactPage)).toEqual([
       '/videos/deltachem-harvest-drone.mp4',
@@ -404,7 +392,6 @@ describe('Real DELTACHEM & Harvest Building Media & Autoplay Background Videos',
     assertNoAdjacentVideoSections(<QualityClient />);
     assertNoAdjacentVideoSections(<ServicesClient />);
     assertNoAdjacentVideoSections(<PartnersClient suppliers={INITIAL_SUPPLIERS} />);
-    assertNoAdjacentVideoSections(<IndustriesClient />);
     assertNoAdjacentVideoSections(<ContactPageClient />);
   });
 

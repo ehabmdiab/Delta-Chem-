@@ -27,7 +27,6 @@ Canonical site: https://deltachem.com.eg/
 - [Commercial Models & Services](https://deltachem.com.eg/services)
 - [Quality & Regulatory Compliance](https://deltachem.com.eg/quality-regulatory)
 - [Supply Chain & Warehousing](https://deltachem.com.eg/supply-chain)
-- [Industries We Serve](https://deltachem.com.eg/industries)
 - [Global Partners & Principals](https://deltachem.com.eg/partners)
 - [Technical Insights & Articles](https://deltachem.com.eg/insights)
 - [Request a Quote (RFQ)](https://deltachem.com.eg/request-a-quote)

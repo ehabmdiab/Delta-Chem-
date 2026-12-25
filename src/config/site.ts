@@ -174,11 +174,6 @@ export const siteConfig = {
       href: '/supply-chain',
     },
     {
-      title: 'Industries',
-      title_ar: 'القطاعات الصناعية',
-      href: '/industries',
-    },
-    {
       title: 'Global Partners',
       title_ar: 'شركاؤنا العالميون',
       href: '/partners',
